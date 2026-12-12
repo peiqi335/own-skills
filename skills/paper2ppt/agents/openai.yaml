@@ -1,0 +1,7 @@
+interface:
+  display_name: "Paper2PPT"
+  short_description: "按论文类型、时长和听众组织单篇文献汇报，支持精读、直接制作及局部修订"
+  default_prompt: "使用 $paper2ppt 帮我准备这篇论文的中文组会汇报，按我指定的阶段和范围推进。"
+
+policy:
+  allow_implicit_invocation: true

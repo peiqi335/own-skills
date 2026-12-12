@@ -1,0 +1,63 @@
+{
+  "synthetic": true,
+  "locus_id": "SYNTHETIC",
+  "organism": "Fictional record",
+  "display_name": "版式演示",
+  "assembly_name": "Fictional assembly",
+  "source_url": "https://www.ncbi.nlm.nih.gov/gdv/browser/genome/?id=GCF_000000000.1&chr=NC_000000.1&from=1000&to=2000&mk=1375-1400%7CA%7Cdc2626%2C1610-1640%7CB%7C2563eb",
+  "chromosome": "Demo",
+  "sequence_role": "scaffold",
+  "retrieved_date": "2000-01-01",
+  "official_svg": "tracks.svg",
+  "chromosome_metadata": "metadata.json",
+  "coordinate_note": "合成文件的两端与本地示例参数一致。所有编号、坐标及图形仅为虚构版式素材。",
+  "tracks": [
+    {
+      "role": "refseq",
+      "status": "loaded",
+      "title": "Demo rectangles",
+      "content_state": "data",
+      "content_evidence": "随包图在标题下画有三段矩形。",
+      "evidence": "合成输入，供检查样式。"
+    },
+    {
+      "role": "ensembl",
+      "status": "loaded",
+      "title": "Demo segments",
+      "content_state": "data",
+      "content_evidence": "随包图用一条线串联了两段几何。",
+      "evidence": "合成输入，供检查样式。"
+    },
+    {
+      "role": "rna_coverage",
+      "status": "loaded",
+      "title": "Demo stepped path",
+      "content_state": "data",
+      "content_evidence": "随包图显示阶梯折线。",
+      "evidence": "合成输入，供检查样式。"
+    },
+    {
+      "role": "rna_spanning",
+      "status": "unavailable",
+      "title": "",
+      "evidence": "示例素材未设此轨道。"
+    },
+    {
+      "role": "rna_features",
+      "status": "unavailable",
+      "title": "",
+      "evidence": "示例素材未设此轨道。"
+    },
+    {
+      "role": "variants",
+      "status": "available_empty",
+      "title": "Demo empty row",
+      "content_state": "empty",
+      "content_evidence": "随包图在此行只显示基线。",
+      "evidence": "合成输入，供检查空窗口状态。"
+    }
+  ],
+  "notes": [
+    "本示例由仓库维护者为软件测试绘制，未调用外部数据库或使用真实数据。"
+  ]
+}

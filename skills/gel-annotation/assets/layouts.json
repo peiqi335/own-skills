@@ -1,0 +1,6 @@
+{
+  "standard": {"background":"#101820","text":"#f1f6f8","sample":"#68dece","marker":"#ffffff","control":"#ffcd69","muted":"#b8c8d8","size":0.021,"details":true,"keyed":false},
+  "simple": {"background":"#13181e","text":"#ffffff","sample":"#f3f5ff","marker":"#70e5da","control":"#ffce75","muted":"#afbfca","size":0.024,"details":false,"keyed":false},
+  "paper": {"background":"#ffffff","text":"#192832","sample":"#11425c","marker":"#142332","control":"#81321b","muted":"#526470","size":0.019,"details":false,"keyed":false},
+  "dense": {"background":"#0f1924","text":"#f5f7ff","sample":"#86d8fa","marker":"#ffffff","control":"#ffce75","muted":"#b7c9db","size":0.017,"details":true,"keyed":true}
+}

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="305mm" height="176.389mm" viewBox="0 0 864.5669 500">
+<title>Readings (mm)</title><rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, sans-serif" font-size="19" fill="#15364A">
+<text x="28.500" y="40.850" font-size="23.18" font-weight="bold">Readings (mm)</text>
+<g id="group-1" transform="translate(28.5000 70.300)">
+<text x="0.000" y="19.000" fill="#1468B3" font-weight="bold">Spring</text>
+<path d="M120.080 32.3V156.750" stroke="#15364A" stroke-width=".65"/>
+<text x="0.000" y="60.895" >North</text>
+<path d="M120.080 54.625H759.687" stroke="#D1DFE7" stroke-width=".55"/>
+<path d="M120.080 54.625H415.283" stroke="#1468B3" stroke-width="4.37"/>
+<circle cx="415.283" cy="54.625" r="6.84" fill="#1468B3"/>
+<text x="807.567" y="60.895" text-anchor="end">18</text>
+<text x="0.000" y="101.745" >Central</text>
+<path d="M120.080 95.475H759.687" stroke="#D1DFE7" stroke-width=".55"/>
+<path d="M120.080 95.475H644.886" stroke="#1468B3" stroke-width="4.37"/>
+<circle cx="644.886" cy="95.475" r="6.84" fill="#1468B3"/>
+<text x="807.567" y="101.745" text-anchor="end">32</text>
+<text x="0.000" y="142.595" >South</text>
+<path d="M120.080 136.325H759.687" stroke="#D1DFE7" stroke-width=".55"/>
+<path d="M120.080 136.325H546.485" stroke="#1468B3" stroke-width="4.37"/>
+<circle cx="546.485" cy="136.325" r="6.84" fill="#1468B3"/>
+<text x="807.567" y="142.595" text-anchor="end">26</text>
+<text x="120.080" y="177.650" text-anchor="middle">0</text>
+</g>
+<g id="group-2" transform="translate(28.5000 282.150)">
+<text x="0.000" y="19.000" fill="#1468B3" font-weight="bold">Autumn</text>
+<path d="M120.080 32.3V156.750" stroke="#15364A" stroke-width=".65"/>
+<text x="0.000" y="60.895" >North</text>
+<path d="M120.080 54.625H759.687" stroke="#D1DFE7" stroke-width=".55"/>
+<path d="M120.080 54.625H464.484" stroke="#1468B3" stroke-width="4.37"/>
+<circle cx="464.484" cy="54.625" r="6.84" fill="#1468B3"/>
+<text x="807.567" y="60.895" text-anchor="end">21</text>
+<text x="0.000" y="101.745" >Central</text>
+<path d="M120.080 95.475H759.687" stroke="#D1DFE7" stroke-width=".55"/>
+<path d="M120.080 95.475H562.885" stroke="#1468B3" stroke-width="4.37"/>
+<circle cx="562.885" cy="95.475" r="6.84" fill="#1468B3"/>
+<text x="807.567" y="101.745" text-anchor="end">27</text>
+<text x="0.000" y="142.595" >South</text>
+<path d="M120.080 136.325H759.687" stroke="#D1DFE7" stroke-width=".55"/>
+<path d="M120.080 136.325H759.687" stroke="#1468B3" stroke-width="4.37"/>
+<circle cx="759.687" cy="136.325" r="6.84" fill="#1468B3"/>
+<text x="807.567" y="142.595" text-anchor="end">39</text>
+<text x="120.080" y="177.650" text-anchor="middle">0</text>
+</g>
+</g></svg>

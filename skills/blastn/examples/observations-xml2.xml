@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictional, self-contained XML2 for testing the offline reader. -->
+<BlastXML2 xmlns="http://www.ncbi.nlm.nih.gov">
+  <BlastOutput2>
+    <report><Report>
+      <program>blastn</program>
+      <version>BLASTN demo</version>
+      <search-target><Target><db>demo-only</db></Target></search-target>
+      <params><Parameters><expect>1</expect></Parameters></params>
+      <results><Results><search><Search>
+        <query-id>Demo_1</query-id>
+        <query-title>Example A</query-title>
+        <query-len>20</query-len>
+        <hits><Hit>
+          <num>1</num>
+          <description>
+            <HitDescr>
+              <id>ref|DEMO001.1|</id>
+              <accession>DEMO001</accession>
+              <title>Fictional record A</title>
+            </HitDescr>
+            <HitDescr>
+              <id>DemoAlias</id>
+              <title>Alternate label</title>
+            </HitDescr>
+          </description>
+          <len>30</len>
+          <hsps><Hsp>
+            <num>1</num>
+            <bit-score>12.5</bit-score>
+            <score>10</score>
+            <evalue>0.2</evalue>
+            <identity>10</identity>
+            <query-from>1</query-from>
+            <query-to>10</query-to>
+            <query-strand>Plus</query-strand>
+            <hit-from>20</hit-from>
+            <hit-to>11</hit-to>
+            <hit-strand>Minus</hit-strand>
+            <align-len>10</align-len>
+            <gaps>0</gaps>
+            <qseq>ACGTACGTAC</qseq>
+            <hseq>ACGTACGTAC</hseq>
+            <midline>||||||||||</midline>
+          </Hsp></hsps>
+        </Hit></hits>
+      </Search></search></Results></results>
+    </Report></report>
+  </BlastOutput2>
+  <BlastOutput2>
+    <report><Report>
+      <program>blastn</program>
+      <version>BLASTN demo</version>
+      <search-target><Target><db>demo-only</db></Target></search-target>
+      <params><Parameters><expect>1</expect></Parameters></params>
+      <results><Results><search><Search>
+        <query-id>Demo_2</query-id>
+        <query-title>Example B</query-title>
+        <query-len>32</query-len>
+        <hits/>
+        <message>No hits found</message>
+      </Search></search></Results></results>
+    </Report></report>
+  </BlastOutput2>
+</BlastXML2>

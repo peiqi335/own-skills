@@ -1,0 +1,88 @@
+/* Static local report. The archive controls and scientific report have separate styles. */
+* { box-sizing: border-box; }
+html { color: #222; background: #fff; font: 13px/1.36 Arial, "Liberation Sans", sans-serif; }
+body, dl, dd, pre, h2 { margin: 0; }
+a { color: #205493; }
+a:hover { color: #11345b; text-decoration-thickness: 2px; }
+summary { cursor: pointer; }
+:focus-visible { outline: 3px solid #a46100; outline-offset: 2px; }
+header, nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+header { justify-content: space-between; padding: 10px 1.4%; border-bottom: 1px solid #888; }
+nav span, aside p { color: #53647a; }
+nav b { overflow-wrap: anywhere; }
+.actions a { border-radius: 3px; padding: 5px 10px; border: 1px solid #b2c9de; text-decoration: none; }
+.actions a:hover { background: #f1f6fa; }
+.state { padding: 8px 16px; color: #334155; }
+main { background: #d3dff5; border-bottom: 1px solid #888; padding-bottom: 7px; }
+.summary { padding: 22px 7px 6px; }
+.summary dl { display: grid; grid-template-columns: 152px auto; gap: 9px 12px; }
+.summary dt, .other { font-weight: bold; color: #666; text-align: right; }
+.summary dd { max-width: 94ch; overflow-wrap: anywhere; line-height: 1.12; }
+.stats { margin-top: 9px; }
+.stats summary { margin-bottom: 7px; list-style: none; }
+.stats summary::-webkit-details-marker { display: none; }
+.stats .other { display: inline-block; width: 152px; margin-right: 12px; }
+.stats .link { color: #205493; text-decoration: underline; }
+.stats .link::before { content: '▹ '; }
+.stats[open] .link::before { content: '▿ '; }
+.stats .canvas { background: #def; margin: 10px 12px 25px; border: 1px solid #ccc; padding: 33px 6px 12px; }
+.stats table { margin: auto; width: min(351px,100%); font: 12px/1.23 Arial,sans-serif; border-collapse: collapse; color: #666; }
+.stats caption { background: #acf; font: bold 14px/1.15 Georgia,"Liberation Serif",serif; border: 1px solid gray; border-bottom: 3px double gray; }
+.stats td { border: 1px solid gray; padding: 2px 4px; overflow-wrap: anywhere; }
+.stats td:first-child { width: 61%; }
+.report > summary, .download > summary { list-style: none; font-weight: bold; color: #fff; background: #0071bc; }
+.report > summary::-webkit-details-marker, .download > summary::-webkit-details-marker { display: none; }
+.report > summary { box-shadow: 0 3px 4px #0002; padding: 0 7px; font-size: 18px; line-height: 30px; min-height: 30px; }
+.report > summary::before { content: '+'; width: 23px; display: inline-block; font-size: 20px; line-height: 1; }
+.report[open] > summary::before { content: '−'; }
+.results { border: 1px solid #ccc; background: #eee; margin: 9px 10px 0; padding: 13px 1.5em 26px 22px; }
+.download { display: inline-block; max-width: 100%; margin-bottom: 7px; position: relative; }
+.download > summary { padding: 0 15px; font-size: 14px; line-height: 31px; }
+.download > summary::after { display: inline-block; content: ''; width: 6px; height: 6px; transform: rotate(45deg); border: solid white; border-width: 0 3px 3px 0; margin: 0 1px 3px 13px; }
+.download[open] > summary::after { transform: rotate(225deg); margin-bottom: 0; }
+.download .menu { display: flex; flex-direction: column; position: absolute; z-index: 1; top: 100%; background: white; border: 1px solid #ccc; width: 100%; }
+.download a { padding: 7px 15px; text-decoration: none; }
+.download a:hover { background: #def; }
+.pair { background: white; padding: 15px 14px 13px; border: 1px solid #ccc; }
+.pair + .pair { margin-top: 16px; }
+.pair h2 { font-size: 18px; line-height: 25px; letter-spacing: 1px; color: #2a6979; border-bottom: 3px solid #2a6979; }
+.overflow { overflow-x: auto; }
+.pair table { width: 100%; min-width: 860px; border-collapse: collapse; text-align: left; font-size: 13px; }
+.pair td, .pair th { padding: 0 6px 0 1px; white-space: nowrap; line-height: 17px; }
+.pair col:nth-child(1) { width: 14.3%; }
+.pair col:nth-child(2) { width: 26.4%; }
+.pair col:nth-child(3) { width: 6.6%; }
+.pair col:nth-child(4) { width: 5.45%; }
+.pair col:nth-child(5) { width: 5.35%; }
+.pair col:nth-child(6) { width: 19.9%; }
+.pair col:nth-child(7) { width: 22%; }
+.prPairTl { padding-left: 4px; margin-top: 12px; width: fit-content; min-width: min(331px,100%); font-size: 13px; line-height: 16px; border-bottom: 3px solid #f2f2f2; }
+.prPairDtl { font-size: 13px; line-height: 16px; overflow-wrap: anywhere; }
+.prPairDtl a { text-decoration: none; }
+.prPairDtl a:hover { text-decoration: underline; }
+.prPairDtl pre { white-space: pre; overflow-x: auto; font: 14px/17.5px "DejaVu Sans Mono", Consolas, "Liberation Mono", monospace; color: #111; letter-spacing: .65px; margin-bottom: 13px; }
+aside { padding: 12px max(1.5%,12px) 24px; max-width: 1160px; margin: auto; }
+aside details { border-bottom: 1px solid #d5dfeb; }
+aside summary { font-weight: bold; padding: 10px 0; color: #205493; }
+aside table { width: 100%; border-collapse: collapse; margin: 0 0 15px; }
+aside th, aside td { border: 1px solid #cbd5e1; text-align: left; vertical-align: top; overflow-wrap: anywhere; padding: 6px 10px; }
+aside th { background: #f3f7fa; }
+aside code { overflow-wrap: anywhere; }
+@media (max-width: 680px) {
+  .summary dl { grid-template-columns: 118px auto; }
+  .stats .other { width: 118px; }
+  .results { margin: 6px; padding: 9px; }
+  .pair { padding: 8px; }
+  .report > summary { font-size: 16px; }
+}
+@media print {
+  header, .download, aside { display: none; }
+  .pair table { min-width: auto; font-size: 9px; }
+  .results,.pair { margin: 0; padding: 3px; }
+}
+@media (min-width: 920px) and (max-width: 980px) {
+  .results { margin-right: 0; padding-right: 0; border-right: none; }
+  .pair { border-right: none; padding-right: 12px; }
+}
+
+body:target > header nav a { display: none; }

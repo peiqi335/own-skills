@@ -1,0 +1,41 @@
+# Python 缓存与测试输出
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# 本地环境与配置
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# 构建、发行与 CI 测试资源
+/dist/
+/build/
+*.egg-info/
+/.ci-fonts/
+
+# 私人资料与维护记录
+/personal/
+/.slim/
+/local/
+/private/
+
+# 在本仓库试装时生成的项目副本、环境与备份
+/.agents/skills/
+/.agents/own-skills-env/
+/.agents/own-skills-backups/
+/.agents/.install-*/
+
+# 系统文件和编辑临时文件
+.DS_Store
+Thumbs.db
+*~
+*.tmp
+~$*

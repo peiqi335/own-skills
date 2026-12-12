@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>$title · Primer-BLAST</title>
+<link rel="stylesheet" href="../assets/primer-report.css">
+</head>
+<body id="embedded">
+<header>
+<nav><a href="../index.html">← 返回目录</a><b>$title</b><span>离线归档</span></nav>
+<div class="actions">$actions</div>
+</header>
+<main>
+<section class="summary" aria-label="报告摘要">
+<dl>$summary</dl>
+$statistics
+</section>
+$state
+$details
+</main>
+<aside aria-label="归档信息">
+<details id="parameters"><summary>当时的表单填写情况</summary>$parameters</details>
+<details><summary>归档来源与文件信息</summary>$source</details>
+</aside>
+</body>
+</html>

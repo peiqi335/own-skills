@@ -1,0 +1,12 @@
+# Match the release manifests on fresh checkouts, including Windows.
+skills/** text=auto eol=lf
+shared/** text=auto eol=lf
+shared/history/** -text
+LICENSE text eol=lf
+*.xlsx -text
+*.png -text
+# Public fixtures retain their exact line endings on every platform.
+skills/primer-blast/examples/** -text
+skills/blastn/examples/** -text
+skills/gdv/examples/** -text
+skills/gel-annotation/examples/** -text

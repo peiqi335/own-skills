@@ -1,0 +1,4 @@
+# Full PDF/PNG generation. The system Cairo library is installed separately.
+CairoSVG>=2.9.1,<3
+Pillow>=10
+tinycss2>=1.4,<2

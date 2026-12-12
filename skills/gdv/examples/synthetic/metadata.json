@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "result": {
+    "demo": {
+      "accessionversion": "NC_000000.1",
+      "slen": 3400,
+      "title": "Fictional assembly, demo scaffold"
+    }
+  }
+}

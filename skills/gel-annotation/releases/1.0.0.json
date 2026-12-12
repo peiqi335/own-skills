@@ -1,0 +1,26 @@
+{
+  "skill": "gel-annotation",
+  "version": "1.0.0",
+  "package": "gel-annotation-1.0.0.skill",
+  "package_sha256": "b707bad6037465fbad7c1b285b9c619536f8cf25b1cf1fb455770819feb48e98",
+  "files_sha256": {
+    "LICENSE": "bcddeb728635be48329973cf3ff952c424a391b2d2c4f880e31b29d754368b53",
+    "README.md": "a1fd6bda446f0b53d674371de00353d0b4e91ff1a353541dcd91f6d286833596",
+    "SKILL.md": "d4126c623947977e660bb02699b63322e91b7dd3bba9dc40ba4c94100c46312e",
+    "VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+    "assets/layouts.json": "dd645d9083bd5916a66f62df38187fdf6576209313fb02b2400f5e8757a77d28",
+    "examples/records.csv": "5a78a41404d7f8c946f156dc6528f91c24fcbb5862cb45fd2bf982fc0c540062",
+    "examples/run_example.py": "4c61e8f0c9e7d155e7032fc39f639733eb95371cd96ef2f1e4bd225334625486",
+    "examples/synthetic-input.png": "01d316b037545609f8c92c891241586d081fb6a948f7871679cefae7a8ef47a3",
+    "references/records.md": "7a9dcd97fb092f4956a7589d633827ff162dc29c3eaaff54918e908b7f3ca260",
+    "references/scan.md": "ff1484eff036d2268226b9b2dc732a346234124f21174525c30a925ddc8f19c1",
+    "requirements.txt": "16b699c91314177701bca0bf42fd8dba9f029443cc889af536ccb793bebdbd50",
+    "scripts/gel_fonts.py": "0236010d1d72e0c4629ed3af45ddc80518c5c4d3cfb04a4c74a3e2ff73a7445a",
+    "scripts/gel_io.py": "1d16f14eb0ca7cfc71621f7270af47cf07317dde05f7e86f1342310606fe2f3e",
+    "scripts/gel_layout.py": "05fd9b4232a3e88d5715d41abb9fa9faa69923e3de47096222932c39d15f7abb",
+    "scripts/gel_records.py": "73647195ab681aa86c5074d574ab147b694dcf1d98577c49fbf119e8366147a2",
+    "scripts/review_gel.py": "dc3d589631adba1944bea1d85b9d2b32e02ecf4c3c0b95c0b9cc6c9a57cbc1ba",
+    "scripts/run.py": "76520a63e6ddba5b5f64456ff275229d2e4ac09cb9004109c557d916802e6e58",
+    "scripts/scan_gel.py": "0fa882dbe5ab0ad8a8b470134b708d0df62d094fe95df928e3f8313e82997287"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "font_family": "Arial",
+  "text_color": "#25353A",
+  "background": "#FFFFFF",
+  "panel_pt": 9,
+  "panel_case": "upper",
+  "panel_weight": "bold",
+  "axis_title_pt": 9,
+  "subtitle_pt": 9,
+  "label_pt": 8,
+  "axis_line_pt": 0.6,
+  "tick_length_pt": 2.5,
+  "grid_line_pt": 0.4,
+  "grid_color": "#DFE6E8",
+  "data_line_pt": 1.0,
+  "error_line_pt": 0.7,
+  "reference_line_pt": 0.7,
+  "marker_diameter_pt": 3.5,
+  "panel_gap_mm": [2, 3],
+  "text_contrast_ratio": 4.5,
+  "photo_ppi": 300,
+  "combination_ppi": 600
+}

@@ -1,0 +1,3 @@
+# Local PPTX inspection and optional fallback authoring.
+python-pptx>=1.0.2,<2
+Pillow>=10

@@ -1,0 +1,80 @@
+name: Public skill tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  public:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Linux rendering tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libcairo2 fonts-noto-cjk inkscape poppler-utils libreoffice-calc
+      - name: macOS Cairo
+        if: runner.os == 'macOS'
+        run: |
+          brew list cairo >/dev/null 2>&1 || brew install cairo
+          echo "DYLD_FALLBACK_LIBRARY_PATH=$(brew --prefix)/lib:/usr/local/lib:/usr/lib" >> "$GITHUB_ENV"
+      - name: Windows Cairo
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $CairoRoot = Join-Path $env:RUNNER_TEMP 'cairo'
+          & "$env:CONDA\Scripts\conda.exe" create --yes --prefix $CairoRoot --override-channels -c conda-forge cairo
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "CAIROCFFI_DLL_DIRECTORIES=$CairoRoot\Library\bin" >> $env:GITHUB_ENV
+          "$CairoRoot\Library\bin" >> $env:GITHUB_PATH
+      - name: Get CJK test fonts only
+        if: runner.os != 'Linux'
+        uses: actions/checkout@v4
+        with:
+          repository: notofonts/noto-cjk
+          ref: f8d157532fbfaeda587e826d4cd5b21a49186f7c
+          path: .ci-fonts
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf
+            /Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Bold.otf
+      - name: Select test fonts
+        if: runner.os != 'Linux'
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as out:
+              for role in ('Regular', 'Bold'):
+                  font = Path(f'.ci-fonts/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-{role}.otf').resolve(strict=True)
+                  print(f'GEL_ANNOTATION_FONT_{role.upper()}={font}', file=out)
+          PY
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -X utf8 -B -m unittest discover -s . -v
+      - name: Build and check each independent package
+        shell: bash
+        run: |
+          for directory in skills/*/; do
+            name=$(basename "$directory")
+            python -B tools/distribute.py package --skill "$name" --output "dist/check/$name"
+            python -X utf8 -B tools/smoke_release.py "dist/check/$name"
+          done

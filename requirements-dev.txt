@@ -1,0 +1,7 @@
+# Python dependencies for the public regression suites.
+-r skills/gel-annotation/requirements.txt
+-r skills/gdv/requirements.txt
+-r skills/figure-production/requirements.txt
+-r skills/format-tables/requirements.txt
+-r skills/paper2ppt/requirements.txt
+PyYAML>=6,<7
