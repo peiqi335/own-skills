@@ -1,90 +1,315 @@
 # own-skills · 科研工作流技能集
 
-裴崎维护的七个中文科研技能。适合整理已有结果、制作科研图表和准备单篇文献汇报。每个技能都能单独安装，附可在本地试用的材料。
+裴崎维护的 7 个中文科研技能，均可单独安装。点击技能名查看流程，或先看[安装与启动](#安装与启动)。
 
-七个技能各自完成 **v1.0.0** 本地定档，今后分别更新和安装。每个技能有自己的 `VERSION`、变更记录和摘要。尚未公开发布。查看[版本索引](CHANGELOG.md)、[安装与回退](docs/maintenance.md)、[本机验收](docs/validation.md)、[协作接口](shared/INTERFACE.md)和[版本备份说明](docs/maintenance.md#版本备份与恢复)。
+## 技能总览
 
-## 第一次使用
+| 类别 | 技能 | 用它做什么 | 主要交付 |
+|---|---|---|---|
+| 生产类 | [gel-annotation](#01-凝胶图标注) | 按上样记录给凝胶照片标注孔位和样本名 | 标注图、孔位表 |
+| 生产类 | [primer-blast](#02-primer-blast-报告整理) | 按引物对和物种汇总报告，逐格查看详情 | 离线报告、结果矩阵 |
+| 生产类 | [blastn](#03-blastn-报告整理) | 按查询浏览命中图、结果表和逐段比对 | 离线索引、查询详情页 |
+| 生产类 | [gdv](#04-gdv-轨道图制作) | 整理基因组浏览器里的轨道视图和来源 | 离线图册或严格证据图 |
+| 规则类 | [figure-production](#05-科研制图) | 制作、修改或检查论文单图、面板和合图 | 图件、绘图源文件或母版 |
+| 规则类 | [format-tables](#06-科研制表) | 整理数据、制作投稿附表或填写期刊模板 | 可编辑工作簿、附表说明 |
+| 规则类 | [paper2ppt](#07-单篇文献汇报) | 精读论文，讨论汇报主线和逐页安排，制作幻灯片 | 可编辑 PPTX、讲者备注 |
 
-有单个 `.skill` 文件时，用 ZIP 解压工具展开，将其中的技能文件夹放在目标项目的 `.agents/skills/` 下。每个包都带有自己的中文 README。重新打开项目对话，说出需求即可。需要助手确认环境时，说“检查这个技能能否正常运行，给我看随包示例”。只改局部可以直接点明修改范围。
+**生产类**由 AI 整理输入，调用技能自带的专用程序生成并检查成果。**规则类**由 AI 按专业规范和你的要求完成创作，结合模板和检查工具核验成品。
 
-## 选一个技能
+## 生产类技能
 
-| 技能 | 可以这样提问 | 随包示例 |
-|---|---|---|
-| [gel-annotation](skills/gel-annotation/SKILL.md) | 先按排核对孔位和标签，确认后再标注胶图。 | [合成胶图和复核分栏](skills/gel-annotation/README.md#复现随包示例) |
-| [primer-blast](skills/primer-blast/SKILL.md) | 只有基础信息，先列出所需资料，收到报告后做成离线矩阵。 | [离线结果、参数与归档核对](skills/primer-blast/README.md) |
-| [blastn](skills/blastn/SKILL.md) | 我还没下载结果，帮我核对哪些已有报告可以取回，最后做成离线报告。 | [查询、命中和逐段比对](skills/blastn/README.md) |
-| [gdv](skills/gdv/SKILL.md) | 我还没有轨道图，帮我理清要保存哪些资料，齐备后做成证据图。 | [轨道图册和严格证据图](skills/gdv/README.md) |
-| [figure-production](skills/figure-production/SKILL.md) | 根据这份数据制作适合论文的分组比较图。 | [生成并检查四种格式](skills/figure-production/examples/README.md) |
-| [format-tables](skills/format-tables/SKILL.md) | 把几份数据做成英文附表，保留编号和单位。 | [虚构工作簿与模板](skills/format-tables/examples/README.md) |
-| [paper2ppt](skills/paper2ppt/SKILL.md) | 用这篇论文直接做一次三分钟的中文汇报，保留原图和备注。 | [虚构算法研究](skills/paper2ppt/examples/README.md) |
+### 01 凝胶图标注
 
-前四项为生产类技能。制图、附表、文献汇报提供工作流程、模板和检查工具，由助手完成专业创作。
+**运行流程**
 
-## 三个资料技能如何一起用
+> 帮我标一下这张胶图。A 排从左到右是 M、猪、牛、NTC。
 
-“我现在只有对象的基础信息，希望把 Primer-BLAST、BLASTN 和 GDV 整理成一个离线网站。请先列出需要取得的资料。”
+1. **你提供原图**，像上面这样口述上样顺序，或附上现有记录。孔位坐标由 AI 测量。
+2. **Plan 模式下，AI 逐排报孔位，等你核对。** 例如「A 排从左到右共 4 孔，A01 为 M，A02 为猪，A03 为牛，A04 为 NTC」。AI 单列 Marker、对照、空孔和疑点，再说明标签怎么排、文件存在哪。此时不出图。
+3. **你确认或纠正后进入执行模式。** 例如「第三孔改成牛 1，其他不变，直接执行」。没有独立 Plan 模式的客户端，在对话中完成核对即可。
+4. **AI 按确认后的记录标注。** 个别孔仍有疑问时先核对，后面的样本不顺移。解决待核项后保存文件，再对照原图检查标签、引线和遮挡。
 
-助手先整理需求，再把所有访问合成一份清单。你确认范围后，助手按授权接收和归档，最后给你网站入口、完成数量和预览。新任务提交、登录和验证由本人完成。有本地材料时可直接说“把这些报告和图件整理成离线网站”。
+**结果交付**
 
-将需要处理原始材料的技能并排安装。三个正式版入口都能运行 `site`，只需要调用其中一个。与旧 2.0.2 混装时请从新版入口启动。若别人已经交付标准成果目录，只需任意一个新版技能即可用 `assemble` 组合网站。扫描材料目录时跳过子目录中的标准网站，需要合入时单独指明。共同项目和对象标识须有明确依据，重名文件不自动关联。原始 HTML、XML 和原图不随网站复制。移动时复制整个输出目录，双击 `index.html`。已保存的带参链接只在主动点击时联网，重新查询会发起新请求。输出仍可能含科研内容，分享前自行核对。
+以 `PCR.png` 为例，日常标注在原图旁新增两个文件。
 
-仅在需要下载原件时，请助手为网站和原件建立相对链接。移动时保留两者的相对位置。部分浏览器会直接打开本地文件，需要另存时可右键选择“链接另存为”。本机 Chrome 已实测可按住 Alt 单击下载。
+```text
+原图所在目录/
+├── PCR.png          原图，保留不变
+├── PCR_标注.png     可直接用于记录或组会
+└── PCR_孔位.csv     孔号、样本身份、显示名和坐标
+```
 
-本地材料足够时直接离线制作。资料不足时先展示访问清单，经整批确认才可取回指定的已有报告或公开版本摘要。网页交接与本人提交分开，程序不提交新查询。真实服务可用性尚未实测。解压单个发行包或使用安装器以获得所需共用文件。源码目录单独复制会遗漏共享组件。旧版 `blast-results` 与 `gdv-offline-evidence` 已退出发行清单，新旧命令、清单和回放工具分开使用。
+下次只改字，给出原图、对应的孔位表和要改的孔号即可。AI 复用位置，成对另存新版本。只要求定位时，交付孔位表和叠线预览。[查看孔位核对示例](skills/gel-annotation/README.md#先核对再执行)
 
-## 安装到项目
+### 02 Primer-BLAST 报告整理
 
-需要 Python 3.10 或更新版本。以下命令从本仓库根目录运行，目标项目须已存在。建议使用虚拟环境。将技能名与项目路径换成实际值。默认安装器只复制[公开文件清单](tools/public-files.txt)中的资源并写入版本号，不安装依赖，不覆盖同名目录。
+**运行流程**
 
-使用安装器时，以下两种写法任选其一。带 `--with-deps` 会用独立环境安装声明的 Python 依赖，可能访问软件包索引。已经有合适的环境或仅使用规则时可省略这个选项。只有安装成功才切换目录。
+> 我手里只有这批引物对的基本信息，想按物种做一张能逐格查看详情的矩阵。
+
+1. **说需求。** 提供基本信息、已有的 Job ID 或报告网页。本地网页完整时，直接到第 4 步。
+2. **确认清单。** AI 列出已有和缺少的报告、拟访问的页面、要发送的信息及数量、需要你完成的操作、预计成果和保存位置。你一次确认本批范围。
+3. **交接网页。** 经你同意，AI 可协助查看和保存已有官方报告。新任务提交、登录和验证由你本人完成。告诉 AI「已完成，继续」，指出页面或导出位置，AI 接着归档。
+4. **打开矩阵。** AI 给出离线入口、完成数量和缺项。你可以逐格打开与单个引物对和物种对应的完整报告。同页多对、详情残缺或归属不明时，保留可读的独立报告页。
+
+**结果交付**
+
+```text
+Primer-BLAST 离线结果/
+├── index.html       报告索引和可用的矩阵
+├── reports/         每份报告的详情页
+└── downloads/       有可读属性表时提供 TXT、CSV、TSV
+```
+
+完整详情需要 HTML 报告，导出的表格只能作附件。补交文件时说明对应哪份报告即可。[查看矩阵示例](skills/primer-blast/README.md)
+
+### 03 BLASTN 报告整理
+
+**运行流程**
+
+> 这批 BLASTN 任务我只留了 RID，想把还能取回的结果做成离线报告。
+
+1. **说需求。** 只有基本信息时，AI 先列出缺项。已有本地经典 XML 或完整单文件 XML2 时，直接到第 4 步。
+2. **确认取回范围。** AI 列出可尝试取回的任务编号（RID）、资料缺口、访问平台、外发信息及数量、需要你完成的操作和预计交付位置。你整批确认后才开始访问。
+3. **接收已有结果。** AI 按指定 RID 尝试取回报告。等待、过期或访问受限的任务会单独列出，不自动重查。需要新提交、登录或验证时由你完成，再把编号或导出文件交给 AI 续办。
+4. **按查询查看。** AI 把可用报告整理成离线网站，列出完成数量和未完成项。你从索引选一条查询，点击命中图的色条或结果表中的命中标题，就能跳到对应的比对段落。
+
+**结果交付**
+
+一份 XML 可以包含多条查询。以下示例中，两条查询各有一个页面。
+
+```text
+BLASTN 离线结果/
+├── index.html       查询索引
+└── reports/
+    ├── r1.html      第一条查询的命中图、结果表和逐段比对
+    └── r2.html      第二条查询的无命中页
+```
+
+只有原报告明确无命中时才显示无命中。若只需要其中一条，可指定完整查询标题。[查看支持的文件与单条导出方法](skills/blastn/README.md#处理自己的材料)
+
+### 04 GDV 轨道图制作
+
+**运行流程**
+
+> 我还没保存 Genome Data Viewer 里的轨道图，想把这批视图做成有来源记录的证据图。
+
+1. **说明想展示什么。** 提供对象信息、分享页、版本编号或本地图件。图件和来源齐全时，直接到第 4 步。
+2. **确认要保存的资料。** AI 列出已有和缺少的图件、要访问的平台、外发内容及数量、需要你操作的环节、能做成哪种图和保存位置。你整批确认。
+3. **交接视图。** AI 可按明确的版本编号取得公开组装摘要，并协助查看和保存官方视图。你完成必要的登录或验证，指出已打开的页面或导出文件，AI 接着归档。
+4. **按材料制图。** 截图或静态 SVG 可以做普通图册。严格证据图需要官方原始 SVG 和完整来源记录。AI 给出离线入口、完成数量和缺项。只有分享链接、版本摘要或 PDF 时，AI 会说明还缺什么。
+
+**结果交付**
+
+```text
+GDV 离线结果/
+├── index.html       图件索引
+├── reports/         图件详情和轨道来源
+└── assets/
+    └── g0001/       一张严格证据图的示例目录
+        ├── figure.svg
+        ├── figure.pdf
+        ├── figure.png
+        └── provenance.json
+```
+
+普通图册的合图和来源记录放在 `assets/gallery/`，各图另有独立预览。只要求归档原图时，交付 `originals/` 和 `inventory.json`。[查看图册与严格证据图的材料要求](skills/gdv/README.md)
+
+> **三个离线网站都从 `index.html` 打开。** 上面只列常用文件，移动时请复制整个输出目录。需要同时整理三类资料时，可以[合成一个离线网站](#多技能联合使用)。
+
+## 规则类技能
+
+### 05 科研制图
+
+**运行流程**
+
+> 这张表记录了同一批设备在两种模式下的耗时。帮我画一张论文用图，看每台设备切换模式后变化了多少。
+
+给 AI 数据或现有图件，说清读者要比较什么、图用在哪里。材料充分时，AI 直接制作。上例中，AI 会按设备编号配对，核对缺测后画出每台设备的变化。若你只说「比较两种模式」，材料又无法判断意图，AI 会问你想看每台的变化还是两组的整体差异。
+
+| 你可以直接这样要求 | AI 做到哪一步 |
+|---|---|
+| 「先给我看看版式」 | 用代表性数据做预览，等你看过再决定是否制作正式图。 |
+| 「直接做成论文主图」 | 按要求选图、制图和排版，回查关键数据，按最终展示尺寸检查成图。 |
+| 「只改 B 面板的图例」 | 以你认可的版本为准，只改 B。需要同步更新合图时一并说明。 |
+| 「把 A、B、C 拼成一张图」 | 核对各面板版本，安排顺序、比例和图例，检查合图后的可读性。 |
+| 「只查这个 PDF 的尺寸」 | 直接报告各页可见尺寸，不重建图件。 |
+
+**结果交付**
+
+正式交付一张整图时，默认保留英文说明、绘图源文件或可编辑母版，以及同一版本的四种成品。
+
+```text
+Figure_1/
+├── README.md            图意、来源、重建方法与核查记录
+├── build_figure_1.py    示例绘图脚本，手工制图时保留母版
+└── results/
+    ├── Figure_1.svg
+    ├── Figure_1.png
+    ├── Figure_1.pdf
+    └── Figure_1.tiff
+```
+
+只交付面板 A 时，说明和源文件放在 `Figure_1/A/`，成品放在 `Figure_1/A/results/`。若面板和整图都要独立交付，整图成品放在 `Figure_1/combined/results/`。[查看制图与单文件检查示例](skills/figure-production/README.md)
+
+### 06 科研制表
+
+**运行流程**
+
+> 这里有设备清单和几个月的巡检记录，帮我整理成英文附表，保留设备编号和读数单位。
+
+AI 先核对两份记录如何对应。假如同一设备有多次巡检，且你没有指定取舍，AI 会问「每次巡检都列一行，还是每台设备只列最近一次？」你说明后，AI 按选定的口径制表、复算汇总并检查显示效果。材料已经写明的口径无需重复确认。
+
+| 你的要求 | AI 如何处理 |
+|---|---|
+| 「每次巡检都保留，再按组汇总」 | 保留完整明细，分别核对设备数、巡检次数和各指标的有效记录数。 |
+| 「填进这份期刊模板」 | 在模板副本的允许区域填入数据，核对固定文字、格式和公式。 |
+| 「只把重复的整行标出来」 | 标出每组重复行，包含首次出现的记录，保留所有原始行。 |
+| 「只查编号和公式」 | 报告检查范围、具体单元格及待核事项，原文件不变。 |
+
+**结果交付**
+
+正式科研附表每张表一个目录。以附表 S1 为例，工作表数量和内容由本次数据决定。
+
+```text
+Table_S1/
+├── README.md                   英文表说、数据来源、重建与核查记录
+└── results/
+    └── Table_S1_inspections.xlsx
+```
+
+普通工作簿或只填期刊模板时，按要求交付相应文件。其他附件按需提供。[查看制表与工作簿检查示例](skills/format-tables/README.md)
+
+### 07 单篇文献汇报
+
+**运行流程**
+
+> 下周组会轮到我讲这篇论文了。能带我读懂这篇文章，一起准备汇报吗？
+
+把论文、已有原图和补充材料交给 AI。引导式制作默认先确认**汇报主线**，再确认**逐页安排**。
+
+```text
+你提供论文和汇报要求
+        ↓
+AI 核对材料，讲解摘要、引言、研究主线和正文图表
+        ↕
+你随时追问图表、方法或结论，AI 回到原文解释并更新笔记
+        ↓
+AI 提出汇报主线，说明证据顺序、内容取舍和预计用时
+        ↓
+你确认主线，例如「主线可以，先看分页」
+        ↓
+AI 逐页列出标题、要回答的问题、选用的图表和页面上的解释
+        ↓
+你确认分页，例如「分页没问题，开始做」
+        ↓
+AI 提取原图，制作可编辑 PPTX 和讲者备注，逐页检查后交付
+```
+
+- **只精读或讨论**　「先讲讲图 2」或「讨论一下三分钟怎么讲」会停在讲解或方案阶段。「继续讲」会接着讲论文。
+- **直接制作**　「给本科生做一份 8 分钟的中文汇报，直接做完」会连续完成选材、分页、制作和检查。讨论中说「按这个主线直接做完」也可以跳过单独的分页确认。
+- **续做或改稿**　说「继续上次那篇」即可从已有记录接着做。若手改过 PPT，交给 AI 当前版本并指出要改的页，其他手改内容保留。
+
+**结果交付**
+
+可编辑的 PPTX 在 `汇报/` 目录，讲述内容与出处在讲者备注中。完整引导任务按阶段保存以下文件。
+
+```text
+文献汇报/第一作者_年份_简短题名/
+├── 00.任务进度.md
+├── 01.精读笔记.md
+├── 02.讨论与汇报主线.md
+├── 03.逐页安排.md
+├── 04.原图清单.md
+├── 05.验收记录.md
+├── 讲解图/                 精读时按需保存
+├── 原图/                   汇报采用的原始图件
+└── 汇报/
+    └── 第一作者_年份_文献汇报_v01.pptx
+```
+
+只要成品时，可以只交付带备注的 PPTX。[查看文献汇报用法](skills/paper2ppt/README.md) · [查看完整任务目录](skills/paper2ppt/references/task-files.md)
+
+## 多技能联合使用
+
+> 把这批 Primer-BLAST、BLASTN 报告和 GDV 轨道图整理成一个离线网站，让我能按研究对象一起查看。
+
+1. **你指出手头的材料。** 从原始报告和图件制作时，并排安装需要处理这些材料的技能。已有标准成果目录时，直接指出各目录，安装三者中的任意一个即可合并。
+2. **AI 统一盘点。** 本地材料齐全就直接制作。需要联网或交接网页时，三个技能共用一份清单，同一范围只确认一次。新增对象、服务或外发内容时再确认。
+3. **你从同一首页浏览。** AI 按明确的项目和对象标识关联资料，无法确认关系的单独列出，并说明各类完成数量和缺项。合并已有成果时沿用原登记，若要改归属，需从相应原始材料重新制作。
+
+```text
+综合离线网站/
+├── index.html       双击打开
+├── modules/         各批报告、图件及其成果清单
+├── subjects/        有明确对象登记时生成的对象页
+├── ui/              网页样式和交互脚本
+├── site.json        网站清单
+└── checks.json      文件与链接检查记录
+```
+
+**携带与分享**　复制整个网站目录即可离线浏览。网站默认不附原始 HTML、XML 或原图。从原始材料制作时可按需链接原件，移动时保留相对位置。只合并已有成果或限定导出一条 BLASTN 查询时，不新增原件链接。页面和链接可能含研究信息，分享前请核对。点击带参数的外部链接可能发送相应信息或发起新请求。
+
+**联网范围**　登录、验证和新任务提交由你本人完成。在线访问仅做过模拟测试。[查看交接与合并说明](shared/INTERFACE.md)
+
+## 安装与启动
+
+**已有 `.skill` 包**　用 ZIP 工具解压，把完整的技能文件夹放到目标项目的 `.agents/skills/` 下。以凝胶标注为例，路径应为 `.agents/skills/gel-annotation/SKILL.md`，同一层还有 `README.md`、`VERSION` 和 `LICENSE`。
+
+**从源码安装**　使用仓库安装器。单独复制 `skills/` 下的资料技能目录会遗漏共享组件。
+
+<details>
+<summary>展开安装命令、版本检查与升级方法</summary>
+
+在仓库根目录执行，使用 Python 3.10 或更高版本，替换技能名、版本和已存在的目标项目路径。以下命令任选一条。
 
 **Bash**
 
 ```bash
-python3 tools/distribute.py install gel-annotation --project "/path/to/project" --require-version 1.0.0 --with-deps
+python3 tools/distribute.py install gel-annotation \
+  --project "/path/to/project" --require-version 1.0.0 --with-deps
 ```
 
 **Windows PowerShell**
 
 ```powershell
-py -3 -X utf8 tools/distribute.py install gel-annotation --project "D:\科研项目" --require-version 1.0.0 --with-deps
+py -3 -X utf8 tools/distribute.py install gel-annotation `
+  --project "D:\科研项目" --require-version 1.0.0 --with-deps
 ```
 
-只有发行包时，将单个 `.skill` 作为 ZIP 解压至目标项目的 `.agents/skills/`，保留一层技能名目录。核对 `.agents/skills/<技能名>/SKILL.md`、`LICENSE` 和 `VERSION`。依赖安装在运行脚本的同一 Python 环境。用包旁的 SHA256SUMS 与实际摘要核对，保存对应版本的安装包可离线复装。
+安装器按[公开文件清单](tools/public-files.txt)复制资源，写入版本号，保留已有同名目录。`--with-deps` 会在独立环境安装 Python 依赖，可能访问软件包索引。已有合适环境时可省略。手动解压后请在运行脚本的 Python 环境中准备依赖，用包旁的 `SHA256SUMS` 核对安装包。
 
-**查版本和升级**
+- `python tools/distribute.py --version` 查看各技能版本。
+- `python tools/distribute.py status gel-annotation --project "/path/to/project"` 对照项目中的安装副本与源码。修改仓库不会自动更新已安装的技能。
+- 升级前分离项目定制并保留旧版，参见[升级与回退](docs/maintenance.md#项目升级与回退)和[版本备份与恢复](docs/maintenance.md#版本备份与恢复)。资料技能与本地旧版 2.0.2 混装时，按[兼容说明](docs/maintenance.md#三个资料技能)选择入口。
 
-运行 `python tools/distribute.py --version` 查看各技能，或用 `python tools/distribute.py version gel-annotation` 只查一项。项目中使用已安装副本。修改开发仓库不会自动改变项目。
+</details>
 
-升级前用 `python tools/distribute.py status gel-annotation --project "/path/to/project"` 对照文件。先分离项目规则与自定义脚本，再按[升级与回退](docs/maintenance.md#项目升级与回退)操作。旧目录会完整备份，项目定制不会自动合并。当前本地定档没有远程标签。
+**打开目标项目的新会话**，直接说需求，或按客户端习惯点名技能。首次试用可以说「检查 gel-annotation 能否运行，给我看随包示例」。
 
-对话为主入口。也可以在项目工作区使用安装器给出的 Python，运行 `python .agents/skills/技能名/scripts/run.py doctor` 或将末尾换成 `demo`。生产类的 `run` 接收已有材料；制图、附表和文献汇报的 `check` 用于核验成品，创作方案由助手依据材料选定。复杂输入、可变示例和精确参数见各自的 README。
-
-## 启动和确认
-
-在目标项目启动新会话。三端均支持项目目录 `.agents/skills/`。可以自然描述任务，也可以明确选择技能。
-
-| 客户端 | 示例 |
+| 客户端 | 如何调用 |
 |---|---|
-| [Codex](https://learn.chatgpt.com/docs/build-skills) | 输入 `$gel-annotation`，说明图片和记录位置 |
-| [OpenCode V1](https://opencode.ai/v1/docs/skills/) | 在目标项目运行 `opencode debug skill` 确认加载位置，再在对话中点名技能。支持 [新版语法](https://opencode.ai/docs/skills/) 时可用 `@gel-annotation` |
-| [Google Antigravity 桌面端](https://antigravity.google/docs/skills/) | 在消息框输入 `/gel-annotation`，也可直接描述任务 |
+| [Codex](https://learn.chatgpt.com/docs/build-skills) | 输入 `$gel-annotation`，附上图片和记录。 |
+| [OpenCode V1](https://opencode.ai/v1/docs/skills/) | 在项目对话中点名 `gel-annotation`。支持[新版语法](https://opencode.ai/docs/skills/)时可用 `@gel-annotation`。 |
+| [Google Antigravity 桌面端](https://antigravity.google/docs/skills/) | 在消息框输入 `/gel-annotation`，或直接描述任务。 |
 
-具体脚本以已加载的技能目录定位。宿主的文件、终端、读图和渲染权限分别核查。仅显示路径或收到脚本成功提示，不能代替目视验收。
+### 环境与项目偏好
 
-## 环境与项目偏好
+<details>
+<summary>展开脚本自检、系统依赖和项目设置</summary>
 
-- BLAST 离线工具仅需标准库。凝胶标注还需中文字体，详见[字体设置](skills/gel-annotation/README.md#首次使用)。GDV 转换依赖系统 Cairo，详见[安装与验证](skills/gdv/README.md#依赖与初次运行)。
-- 单张图的 PDF 尺寸检查使用 pypdf。完整四格式校样另需 Inkscape 和 Poppler。Bubblewrap 隔离重建与 GDV 进程映射审计仅在受支持的 Linux 环境启用。
-- 附表按需使用 Excel、Calc 或 WPS 目检。文献汇报需要可编辑幻灯片制作和实际渲染能力。仅当本地提取 PDF 时另需 PyMuPDF，预检不下载论文。
-- 三个资料技能直接内置专业默认，按本次要求和材料登记执行。其他技能先按用户本次要求，再依次采用其选用的项目配置、已确认的任务约定及公共默认。设置示例见[凝胶](skills/gel-annotation/references/records.md#版式)、[制图](skills/figure-production/references/strict-delivery.md)、[附表](skills/format-tables/references/strict-delivery.md)和[文献汇报](skills/paper2ppt/references/project-profile.md)。项目偏好不改变证据和授权范围。
+使用安装器给出的 Python，在项目中运行 `python .agents/skills/gel-annotation/scripts/run.py doctor`。换成其他技能名可检查相应环境，把 `doctor` 换成 `demo` 可运行随包示例。另需确认客户端能读取材料、查看图片和渲染成品。
 
-## 开发与许可
+- 两个 BLAST 离线工具仅需 Python 标准库。凝胶标注需要[中文字体和绘图依赖](skills/gel-annotation/README.md#首次使用)。GDV 制图需要[系统 Cairo 和相关依赖](skills/gdv/README.md#依赖与初次运行)。
+- PDF 页面尺寸检查使用 pypdf。完整四格式校样另需 Inkscape 和 Poppler。Bubblewrap 隔离重建与 GDV 进程映射审计仅在受支持的 Linux 环境启用。
+- 表格按需使用 Excel、Calc 或 WPS 查看。文献汇报需要可编辑幻灯片制作和渲染能力，本地提取 PDF 内容时另需 PyMuPDF。
+- 三个资料技能按本次要求、材料登记和内置默认执行。其他技能优先采用本次要求，再依次参考选定的项目配置、已确认的任务约定和公共默认值。详见[凝胶](skills/gel-annotation/references/records.md#版式)、[制图](skills/figure-production/references/strict-delivery.md)、[附表](skills/format-tables/references/strict-delivery.md)和[文献汇报](skills/paper2ppt/references/project-profile.md)。
 
-七个技能的源码在 [skills/](skills/)，共享组件在 [shared/](shared/)。[维护说明](docs/maintenance.md)列出测试入口、历史记录和本地发行目录。
+</details>
 
-在开发环境中运行 `python -m pip install -r requirements-dev.txt`，准备上面的系统依赖和中文字体，再运行 `python -X utf8 -B -m unittest discover -s . -v`。用 `python tools/distribute.py package --skill primer-blast --output dist/check/primer-blast` 在新目录试打单个包。正式定档使用独立的 `freeze` 命令，详见[维护说明](docs/maintenance.md#独立构建)。
+## 更多文档与许可
 
-原创代码与配套文档采用 [MIT 许可](LICENSE)。第三方数据、历史演示材料和用户输入的权利归属见[资源登记](docs/assets.md)。
+七个技能从 v1.0.0 起独立定档和升级。参见[版本索引](CHANGELOG.md)、[维护与构建](docs/maintenance.md)、[本机验收](docs/validation.md)、[客户端验收场景](docs/client-checks.md)和[共享接口](shared/INTERFACE.md)。
+
+[技能源码](skills/)与[共享组件](shared/)中的原创代码及配套文档采用 [MIT 许可](LICENSE)。第三方材料和用户输入的权利归属见[资源登记](docs/assets.md)。
