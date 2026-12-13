@@ -19,8 +19,10 @@ def configure(directory):
     # Resolve the basename via the native search path, including Windows drive letters.
     settings = {'FONTCONFIG_FILE': config.name, 'FONTCONFIG_PATH': str(root)}
     if os.name == 'nt':
-        subprocess.run(['fc-cache', '-f', '-v'], env={**os.environ, **settings},
-                       check=True, timeout=60)
+        env = {**os.environ, **settings}
+        for command in (['where.exe', 'fc-match'], ['fc-scan', '-f', '%{family}', fonts['Regular']],
+                        ['fc-cache', '-f', '-v', directory.resolve()], ['fc-list']):
+            subprocess.run(command, env=env, check=True, timeout=60)
     for role, font in fonts.items():
         settings[f'GEL_ANNOTATION_FONT_{role.upper()}'] = str(font)
         # Reject silent substitution, even when fc-match returns success.

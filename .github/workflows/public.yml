@@ -56,13 +56,21 @@ jobs:
           echo "DYLD_FALLBACK_LIBRARY_PATH=$(brew --prefix)/lib:/usr/local/lib:/usr/lib" >> "$GITHUB_ENV"
       - name: Windows Cairo and Fontconfig
         if: runner.os == 'Windows'
+        uses: msys2/setup-msys2@v2
+        id: graphics
+        with:
+          msystem: UCRT64
+          install: mingw-w64-ucrt-x86_64-cairo mingw-w64-ucrt-x86_64-fontconfig
+      - name: Use native Windows rendering tools
+        if: runner.os == 'Windows'
         shell: pwsh
+        env:
+          MSYS_ROOT: ${{ steps.graphics.outputs.msys2-location }}
         run: |
-          $CairoRoot = Join-Path $env:RUNNER_TEMP 'cairo'
-          & "$env:CONDA\Scripts\conda.exe" create --yes --prefix $CairoRoot --override-channels -c conda-forge cairo "fontconfig=2.15.0"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          "CAIROCFFI_DLL_DIRECTORIES=$CairoRoot\Library\bin" >> $env:GITHUB_ENV
-          "$CairoRoot\Library\bin" >> $env:GITHUB_PATH
+          $bin = Join-Path $env:MSYS_ROOT 'ucrt64\bin'
+          if (!(Test-Path "$bin\fc-match.exe")) { throw "Missing fc-match in $bin" }
+          "CAIROCFFI_DLL_DIRECTORIES=$bin" >> $env:GITHUB_ENV
+          $bin >> $env:GITHUB_PATH
       - name: Get CJK test fonts only
         if: runner.os != 'Linux'
         uses: actions/checkout@v4
