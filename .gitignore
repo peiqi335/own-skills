@@ -39,3 +39,8 @@ Thumbs.db
 *~
 *.tmp
 ~$*
+
+# OpenCode project installs
+/.opencode/skills/
+/.opencode/own-skills-env/
+/.opencode/own-skills-backups/

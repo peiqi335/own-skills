@@ -10,3 +10,10 @@ skills/primer-blast/examples/** -text
 skills/blastn/examples/** -text
 skills/gdv/examples/** -text
 skills/gel-annotation/examples/** -text
+# Keep release entry points identical across checkouts.
+VERSION text eol=lf
+tools/*.py text eol=lf
+tools/*.sh text eol=lf
+tools/*.command text eol=lf
+tools/*.bat text eol=crlf
+docs/bundle-*.md text eol=lf

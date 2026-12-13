@@ -255,6 +255,8 @@ AI 提取原图，制作可编辑 PPTX 和讲者备注，逐页检查后交付
 
 ## 安装与启动
 
+**统一安装包（候选版）**　Windows、macOS 和 Linux 共用 `own-skills-v1.0.0.zip`。先安装 Python 3.10 或更高版本，完整解压 ZIP，打开对应的 `安装-Windows.bat`、`安装-macOS.command` 或 `安装-Linux.sh`。选择全部或部分技能、客户端和目标项目。安装器会按需联网安装 Python 依赖并自检。无法双击时，参见[终端启动与环境排查](docs/bundle-readme.md)。
+
 **已有 `.skill` 包**　用 ZIP 工具解压，把完整的技能文件夹放到目标项目的 `.agents/skills/` 下。以凝胶标注为例，路径应为 `.agents/skills/gel-annotation/SKILL.md`，同一层还有 `README.md`、`VERSION` 和 `LICENSE`。
 
 **从源码安装**　使用仓库安装器。单独复制 `skills/` 下的资料技能目录会遗漏共享组件。
@@ -310,6 +312,6 @@ py -3 -X utf8 tools/distribute.py install gel-annotation `
 
 ## 更多文档与许可
 
-七个技能从 v1.0.0 起独立定档和升级。参见[版本索引](CHANGELOG.md)、[维护与构建](docs/maintenance.md)、[本机验收](docs/validation.md)、[客户端验收场景](docs/client-checks.md)和[共享接口](shared/INTERFACE.md)。
+总包和七个技能分别编号。安装器更新时按技能版本比较。参见[版本索引](CHANGELOG.md)、[维护与构建](docs/maintenance.md)、[本机验收](docs/validation.md)、[客户端验收场景](docs/client-checks.md)和[共享接口](shared/INTERFACE.md)。
 
 [技能源码](skills/)与[共享组件](shared/)中的原创代码及配套文档采用 [MIT 许可](LICENSE)。第三方材料和用户输入的权利归属见[资源登记](docs/assets.md)。
