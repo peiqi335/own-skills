@@ -16,7 +16,11 @@ def configure(directory):
     ET.SubElement(tree, 'dir').text = directory.resolve().as_posix()
     ET.SubElement(tree, 'cachedir').text = root.as_posix()
     ET.ElementTree(tree).write(config, encoding='utf-8', xml_declaration=True)
-    settings = {'FONTCONFIG_FILE': config.as_posix(), 'FONTCONFIG_PATH': root.as_posix()}
+    # Resolve the basename via the native search path, including Windows drive letters.
+    settings = {'FONTCONFIG_FILE': config.name, 'FONTCONFIG_PATH': str(root)}
+    if os.name == 'nt':
+        subprocess.run(['fc-cache', '-f', '-v'], env={**os.environ, **settings},
+                       check=True, timeout=60)
     for role, font in fonts.items():
         settings[f'GEL_ANNOTATION_FONT_{role.upper()}'] = str(font)
         # Reject silent substitution, even when fc-match returns success.
