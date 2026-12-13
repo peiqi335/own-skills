@@ -1,10 +1,10 @@
 # 版本索引
 
-## 总包 v1.0.0 · 候选版
+## 2026-12-13 · [总包 v1.0.0](https://github.com/peiqi335/own-skills/releases/tag/v1.0.0)
 
 - Windows、macOS 和 Linux 使用同一个 ZIP。新增交互安装、按需准备 Python 环境、状态查询、更新和本地回退。详见[安装指南](docs/bundle-readme.md)。
 - 七个技能仍为各自定档的 1.0.0。总包独立编号，记录每个技能的版本和逐文件摘要。
-- CI 为 Windows 和 macOS 配置中文字体及 Fontconfig，三个系统下载同一份候选包验收。正式发布前须核对三端运行结果。
+- CI 为 Windows 和 macOS 配置中文字体及 Fontconfig，同一份 ZIP 已通过 [Ubuntu、Windows 和 macOS 自动验收](https://github.com/peiqi335/own-skills/actions/runs/49051908042)。见[总包定档清单](releases/1.0.0.json)。
 
 ## 2026-12-12 首次独立定档
 
