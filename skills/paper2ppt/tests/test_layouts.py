@@ -81,8 +81,20 @@ class Layouts(unittest.TestCase):
         report = self.cli("compose", source, "--outline", plan, code=1)
         self.assertIn("source_sha256", str(report))
 
+    def test_only_second_table_line_can_be_a_separator(self):
+        source = self.cwd / "rows.md"
+        source.write_text("# A\nB\n## C\n|X|Y|\n|:---|---:|\n|---|---|\n|1|2|\n|---|---|",
+                          encoding="utf-8")
+        deck = Presentation(self.cli("compose", source)["file"])
+        table, = [s.table for s in deck.slides[1].shapes if s.has_table]
+        self.assertEqual([[c.text for c in r.cells] for r in table.rows],
+                         [["X", "Y"], ["---", "---"], ["1", "2"], ["---", "---"]])
+
     def test_block_inconsistent_table_and_no_writes(self):
         source = self.cwd / "a.md"
         source.write_text("# A\nB\n## C\n|A|B|\n|---|---|\n|W|", encoding="utf-8")
+        self.cli("compose", source, "--output", "draft", code=1)
+        self.assertFalse((self.cwd / "draft").exists())
+        source.write_text("# A\nB\n## C\n|A|B|\n|---|\n|1|2|", encoding="utf-8")
         self.cli("compose", source, "--output", "draft", code=1)
         self.assertFalse((self.cwd / "draft").exists())

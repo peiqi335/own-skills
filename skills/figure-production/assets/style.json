@@ -1,5 +1,12 @@
 {
   "font_family": "Arial",
+  "font_faces": {
+    "Regular": "ArialMT",
+    "Bold": "Arial-BoldMT",
+    "Italic": "Arial-ItalicMT",
+    "Bold Italic": "Arial-BoldItalicMT"
+  },
+  "sequence_font_family": "Maple Mono CN",
   "text_color": "#25353A",
   "background": "#FFFFFF",
   "panel_pt": 9,

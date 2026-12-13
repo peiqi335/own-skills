@@ -2,7 +2,7 @@
 
 使用当前技能目录作为示例命令的起点。脚本路径也可替换为当前技能绝对路径，以便在新工作区运行。示例使用 [虚构记录](records.csv)，均可更换输入后重新生成。
 
-以下五套用于演示通用版式，包括 `submission`。正式科研附表默认按[逐表规范](../references/strict-delivery.md)使用[附表母版](../assets/supplementary-table-template.xlsx)或项目已有构建器。指定期刊模板时保留其固定结构。
+以下五套演示不同阅读任务。`submission` 是简洁排版示例，仍可能带横线等与正式母版不同的样式。正式科研附表默认按[逐表规范](../references/strict-delivery.md)使用[附表母版](../assets/supplementary-table-template.xlsx)或项目已有构建器。指定期刊模板时保留其固定结构。
 
 | 风格 | 文件 | 使用方式 |
 |---|---|---|
@@ -33,3 +33,5 @@ python examples/create.py survey.tsv output --style multi --group "地区" --num
 python examples/make_workbook.py template-example
 python scripts/run.py check template-example/Measurements.xlsx --template "template-example/Example template.xlsx" --template-range "Records!A1:C1"
 ```
+
+正式制表可对照[简表、多表块和来源缺口的英文记录实例](records.md)，按实际输入和验收情况撰写。

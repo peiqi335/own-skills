@@ -30,6 +30,40 @@ class FigureVerification(unittest.TestCase):
                                str(path), *map(str, args)], cwd=self.root, check=False,
                               capture_output=True, encoding="utf-8")
 
+    def test_demo_matches_layouts_and_handles_many_groups(self):
+        demo = [sys.executable, "-B", SKILL / "scripts/run.py", "demo"]
+        for layout in (SKILL / "assets/layouts").glob("*.svg"):
+            target = self.root / layout.stem
+            subprocess.run([*demo, "--style", layout.stem, "--output", target],
+                           check=True, capture_output=True)
+            self.assertEqual((target / layout.name).read_text(encoding="utf-8"),
+                             layout.read_text(encoding="utf-8"))
+        source = self.root / "custom.csv"
+        source.write_text("label,value,group\n" + "".join(
+            f"x,{i},G{i}\n" for i in range(28)), encoding="utf-8")
+        target = self.root / "many"
+        subprocess.run([*demo, "--style", "panels", "--input", source, "--output", target],
+                       check=True, capture_output=True)
+        svg = ET.parse(target / "panels.svg")
+        self.assertEqual(svg.find("{*}title").text, "value")
+        headings = [g.find("{*}text").text.split() for g in svg.findall(".//{*}g[@id]")]
+        self.assertEqual(headings[-3:], [["Z", "G25"], ["AA", "G26"], ["AB", "G27"]])
+
+    def test_panels_align_categories_and_preserve_ambiguous_rows(self):
+        source = self.root / "reordered.csv"
+        source.write_text("label,value,group\nNorth,18,A\nSouth,26,A\nSouth,39,B\nNorth,21,B\n"
+                          "South,7,C\nSouth,8,C\nNorth,9,D\n", encoding="utf-8")
+        target = self.root / "aligned"
+        run = subprocess.run([sys.executable, "-B", SKILL / "scripts/run.py", "demo",
+                              "--style", "panels", "--input", source, "--output", target],
+                             capture_output=True, check=True, encoding="utf-8")
+        self.assertIn("标签重复", run.stderr)
+        self.assertIn("标签集合不同", run.stderr)
+        groups = ET.parse(target / "panels.svg").findall(".//{*}g[@id]")
+        self.assertEqual([[t.text for t in g.findall("{*}text")[1:-1]] for g in groups],
+                         [["North", "18", "South", "26"], ["North", "21", "South", "39"],
+                          ["South", "7", "South", "8"], ["North", "9"]])
+
     def test_packaged_example_as_individual_files(self):
         cases = (
             ("example.png", "--pixels", "400", "240", "--mode", "RGB", "--min-ppi", "200"),

@@ -1,0 +1,32 @@
+{
+  "skill": "figure-production",
+  "version": "1.0.1",
+  "package": "figure-production-1.0.1.skill",
+  "package_sha256": "c303a5431256df868405b251c9fdf6b7187946e2c18613e60d0d9942eabf9f28",
+  "files_sha256": {
+    "LICENSE": "bcddeb728635be48329973cf3ff952c424a391b2d2c4f880e31b29d754368b53",
+    "README.md": "5a48110a63e5c152232ccb2110f6e27d14d08f69ab3b8325d31a21b80e77cf8a",
+    "SKILL.md": "0c911501a9b61d440437d4ae591e4ba76afec0997e607f57bb652bc873ef1008",
+    "VERSION": "44e161e4495cac2cf7858043e9e6418e9579f0ddcfae826f9a372622968ce066",
+    "assets/figure-readme.md": "c1e71883a7e8559b6358ac369767bec37f2363832a849572f46d1394608ecde7",
+    "assets/layouts/dense.svg": "7c4ce77725b4adc93e51595939ddf0928f758135f6d8da0a38975d5f16cd856f",
+    "assets/layouts/journal.svg": "72342fb6222e41a86e05d74d9e865810f9f6320db69ef29aa793619aa5a73fde",
+    "assets/layouts/panels.svg": "fadddbc515f8b957ea4d4dad36d85ba5e717948c75eb1d07e67fa5645640b01f",
+    "assets/layouts/talk.svg": "3099ee7901bea461d39e81ae477d5b7819afc0a22d5c06ff26888fa2b2b37a52",
+    "assets/style.json": "10cc2ffec2e12b021362c71033c7081ffe02c2b22c442a13e0d8ce34daf56682",
+    "examples/README.md": "6909775d84f6d5bd5d177104391e79cce1ce35eaf5674d0aa787fa79ab1776ee",
+    "examples/draw.py": "c17a0c9b9f92463fcf6448078dcd1d50b943e8eeea14b5b279e910b56e67e513",
+    "examples/grouped.svg": "26f48543856266544549aee2820f4bc5f1eccb61b8d0872fff91aff2cc7fd895",
+    "examples/make_figure.py": "eefe877ad3db0180bb7fd99cfa52fbadafaafd704e3e86fd57d0c0cd435c745f",
+    "examples/records.csv": "e172852cdc0de6b095c4c42a2bdcd2203ba4144b509e9b1a3063d2140edfc630",
+    "examples/records.md": "7125b9535cff869ed2e15f14cefc02311e6f51a6ba9ce452b6b9c2839f6a44c3",
+    "references/artwork.md": "37342d685e01ecb49dbffca3096b550e558578f9cfd0ac9f317c44cbc508e825",
+    "references/composition.md": "d3a28ab088c1345d406c2f8680bc0407d4f2f097f1283bf47c1392d4bb4c8b2f",
+    "references/scenarios.md": "297f7746415c8840a25fd7eabc80b4cc5fc7a18ca2c85f60872f2b233b7120ac",
+    "references/strict-delivery.md": "15a49200dfe3a62a8fec5dd22814c6f34e7095c08d173ff469c9a62da82d1029",
+    "references/typography-layout.md": "d7491086eb40897c2f43411ac2e3daaec24c4cbf5be26df396263d69cc256933",
+    "requirements.txt": "eb4f2342eaf91dada31c31f907c6b044a69951de94b3b5df64716895e1410ab6",
+    "scripts/run.py": "c2b81edc84efea2d035172f35283687230ecf14f6ef17d93a7b8a11c09376883",
+    "scripts/verify_figure.py": "9f2e1bfa62f79e344297f31dfa55806013756e7f2b7192236885eac2dbc40fa5"
+  }
+}

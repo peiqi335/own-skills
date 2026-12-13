@@ -1,0 +1,31 @@
+{
+  "skill": "paper2ppt",
+  "version": "1.0.1",
+  "package": "paper2ppt-1.0.1.skill",
+  "package_sha256": "1ab636a59bbce83c13942f24fd8f898e248c6738abd7aeba8bf5d5ac67f79ecd",
+  "files_sha256": {
+    "LICENSE": "bcddeb728635be48329973cf3ff952c424a391b2d2c4f880e31b29d754368b53",
+    "README.md": "ea2c260b90e5ac4c34b21aad7785fbd11bdf75b53faa8808d90884690612bb35",
+    "SKILL.md": "0528141616a919258cc2dfab4c05d7fb978fbb91bf460803b83255e1463b4a5d",
+    "VERSION": "44e161e4495cac2cf7858043e9e6418e9579f0ddcfae826f9a372622968ce066",
+    "agents/openai.yaml": "ec54884504929dc4ed5698707e74a5fad2a500c280b293c34697b350c60fbfaf",
+    "examples/README.md": "9f1b5d9890495ce386e25a463c504aea53ba085769323ee7fbf64f2eb4583f3c",
+    "examples/paper.md": "34b73ae1936d17d1a1aa26c29b91b66d87090400129cb3e332b78600ff38119a",
+    "references/close-reading.md": "9361d08a1349ac50796729bd07d09805b251d1cb8770fe5d9d7d92930f5924f6",
+    "references/guidance.md": "cad90fdad16bbe22ca8d5c7ffa05822cde3bf62d7de1532984ef9b1dd86dc02c",
+    "references/original-figures.md": "e470fb615cb9cb691635868705082387225a273659473fb22da491e620ca0276",
+    "references/paper-types.md": "1c13dfe42d54f6ea1a28d5b27dd9a35bc09c575c4d7f9502f922f78cb8226a4e",
+    "references/presentation-planning.md": "bac844980c60481ededc74fffd3e32af29a4af51076d9a8891e714ba0b3d87e6",
+    "references/project-profile.md": "8d0d81019a2631d2ab60140097de8769bfbbef4a6b91c2a1961ceae835cb9c57",
+    "references/quality-gates.md": "e0fcb47a7f2e6f2ef809a27bfc7798200266bca6fb31afb7aa314b385ad10dbc",
+    "references/slide-design.md": "44b7225fb7e7fde1c6ae859e8ea1a51107b5cbb8d23ff4f8e3236579a4518be8",
+    "references/task-files.md": "1759a0635ffb865f3e43b8f8cd9a25c026c2a287f4619b1a0ebec15d5cc9f0b6",
+    "references/tool-routing.md": "a11c42b64b5d6d130dd8f30d0841f1b015b34e30282e2bbd35892ab84a6eb797",
+    "references/workflow.md": "7a7d3acdca1fb8fdb24a305df73ebc4900d1f61d40dd852aaed985866a8c0acb",
+    "requirements.txt": "4b67fff4f6e139492aa5ea6a94f3fc2fad23af8e3ff94fbeed1720b5a5ff5a37",
+    "scripts/inspect_pptx.py": "38c8b941c9751c7d77506a1d13efe76450268caff9802fd883e476c6b01879ab",
+    "scripts/layouts.py": "283919017fb0429cc46fe10aa1ab0090e330344c29a5badfe6d433d33ed86c39",
+    "scripts/preflight.py": "78cc9643a2fc0377dce9b2524ff730aa3d5f5961bd9c63f41d2407ca7d145c9d",
+    "scripts/run.py": "278521520a9549fb0d6efb0ebd497736c3c2d8684d327ac19bceeea4daa6cc02"
+  }
+}

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="178mm" height="49mm" viewBox="0 0 178 49" fill="#25353A"><rect width="178" height="49" fill="white"/>
+<g id="means" transform="translate(-2 0)">
+<rect x="7" y="5" width="64" height="7" fill="#D9EDEB" rx="1"/>
+<text  x="18" y="9.77" font-family="Noto Sans CJK SC" font-weight="700" text-anchor="middle" font-size="3.175">对象</text>
+<text  x="39" y="9.77" font-family="Noto Sans CJK SC" font-weight="700" text-anchor="middle" font-size="3.175">一组均值</text>
+<text  x="60" y="9.77" font-family="Noto Sans CJK SC" font-weight="700" text-anchor="middle" font-size="3.175">二组均值</text>
+<g id="row0">
+<rect x="7" y="12.0" width="64" height="7" fill="#F0F5F5" rx="0"/>
+<g id="icon0" transform="translate(14 15.5)" fill="none" stroke="#166E69" stroke-width=".42" stroke-linejoin="round">
+<circle r="1.55"/>
+</g>
+<text  x="21" y="16.628888888888888" font-family="Noto Sans CJK SC" font-weight="400" text-anchor="middle" font-size="2.822222222222222">甲</text>
+<text id="first0" x="39" y="16.600666666666665" font-family="Arial" font-weight="400" text-anchor="middle" font-size="2.822222222222222">1</text>
+<text id="second0" x="60" y="16.600666666666665" font-family="Arial" font-weight="400" text-anchor="middle" font-size="2.822222222222222">2</text>
+</g>
+<g id="row1">
+<rect x="7" y="19.4" width="64" height="7" fill="#F9FBFB" rx="0"/>
+<g id="icon1" transform="translate(14 22.9)" fill="none" stroke="#166E69" stroke-width=".42" stroke-linejoin="round">
+<rect x="-1.55" y="-1.55" width="3.1" height="3.1"/>
+</g>
+<text  x="21" y="24.028888888888886" font-family="Noto Sans CJK SC" font-weight="400" text-anchor="middle" font-size="2.822222222222222">乙</text>
+<text id="first1" x="39" y="24.000666666666664" font-family="Arial" font-weight="400" text-anchor="middle" font-size="2.822222222222222">3</text>
+<text id="second1" x="60" y="24.000666666666664" font-family="Arial" font-weight="400" text-anchor="middle" font-size="2.822222222222222">5</text>
+</g>
+<g id="row2">
+<rect x="7" y="26.8" width="64" height="7" fill="#F0F5F5" rx="0"/>
+<g id="icon2" transform="translate(14 30.3)" fill="none" stroke="#166E69" stroke-width=".42" stroke-linejoin="round">
+<path d="M0 -1.55 1.55 0 0 1.55 -1.55 0Z"/>
+</g>
+<text  x="21" y="31.42888888888889" font-family="Noto Sans CJK SC" font-weight="400" text-anchor="middle" font-size="2.822222222222222">丙</text>
+<text id="first2" x="39" y="31.400666666666666" font-family="Arial" font-weight="400" text-anchor="middle" font-size="2.822222222222222">4</text>
+<text id="second2" x="60" y="31.400666666666666" font-family="Arial" font-weight="400" text-anchor="middle" font-size="2.822222222222222">6</text>
+</g>
+</g><g id="workflow" transform="translate(1 -.05)">
+<rect x="74" y="11.95" width="26" height="15" fill="#E6F2F0" rx="1.4"/>
+<text  x="87" y="17.77" font-family="Noto Sans CJK SC" font-weight="700" text-anchor="middle" font-size="3.175">读取</text>
+<text  x="87" y="23.528888888888886" font-family="Noto Sans CJK SC" font-weight="400" text-anchor="middle" font-size="2.822222222222222">两组均值</text>
+<rect x="110" y="11.95" width="26" height="15" fill="#E6F2F0" rx="1.4"/>
+<text  x="123" y="17.77" font-family="Noto Sans CJK SC" font-weight="700" text-anchor="middle" font-size="3.175">核对</text>
+<text  x="123" y="23.528888888888886" font-family="Noto Sans CJK SC" font-weight="400" text-anchor="middle" font-size="2.822222222222222">对象与行序</text>
+<rect x="146" y="11.95" width="26" height="15" fill="#E6F2F0" rx="1.4"/>
+<text  x="159" y="17.77" font-family="Noto Sans CJK SC" font-weight="700" text-anchor="middle" font-size="3.175">展示</text>
+<text  x="159" y="23.528888888888886" font-family="Noto Sans CJK SC" font-weight="400" text-anchor="middle" font-size="2.822222222222222">逐行比较</text>
+<path transform="translate(105 19.45)" fill="#39625D" d="M-3 -.23 H1 V-1.15 L3 0 1 1.15 V.23 H-3Z"/>
+<path transform="translate(141 19.45)" fill="#39625D" d="M-3 -.23 H1 V-1.15 L3 0 1 1.15 V.23 H-3Z"/>
+</g><g id="legend" transform="translate(-.5 0)">
+<rect x="39.5" y="36.8" width="100" height="9" fill="#F0F5F5" rx="1"/>
+<text  x="52" y="42.57" font-family="Noto Sans CJK SC" font-weight="700" text-anchor="middle" font-size="3.175">虚构示例</text>
+<text  x="82" y="42.428888888888885" font-family="Noto Sans CJK SC" font-weight="400" text-anchor="middle" font-size="2.822222222222222">图标区分对象，数值为组均值</text>
+<path transform="translate(108 41.3)" fill="#39625D" d="M-3 -.23 H1 V-1.15 L3 0 1 1.15 V.23 H-3Z"/>
+<text  x="123.5" y="42.428888888888885" font-family="Noto Sans CJK SC" font-weight="400" text-anchor="middle" font-size="2.822222222222222">处理顺序</text>
+</g><g id="letters">
+<text  x="2.5" y="7.53825" font-family="Arial" font-weight="700" text-anchor="middle" font-size="3.175">A</text>
+<text  x="72.5" y="14.43825" font-family="Arial" font-weight="700" text-anchor="middle" font-size="3.175">B</text>
+<text  x="36.5" y="39.33825" font-family="Arial" font-weight="700" text-anchor="middle" font-size="3.175">C</text>
+</g></svg>

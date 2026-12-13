@@ -131,6 +131,27 @@ class PublicWorkbook(unittest.TestCase):
         self.modify(lambda sheet: setattr(sheet["A3"], "value", "X" * 40))
         self.assertIn("内容可能截断", self.inspect("--layout").stderr)
 
+    def test_demo_rejects_unclosed_quotes_but_preserves_multiline_fields(self):
+        for suffix, delimiter in (("csv", ","), ("tsv", "\t")):
+            with self.subTest(suffix=suffix):
+                records = self.root / f"input.{suffix}"
+                folder = self.root / suffix
+                command = [sys.executable, "-B", SKILL / "scripts/run.py", "demo", "--input", records,
+                           "--output", folder, "--style", "multi"]
+                bad = 'id,group,location\n001,A,"North\n002,B,South\n003,C,West\n'.replace(",", delimiter)
+                records.write_text(bad, encoding="utf-8")
+                result = subprocess.run(command, capture_output=True)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertFalse(folder.exists())
+                records.write_text(bad.replace('North', 'North\nEast"'), encoding="utf-8", newline="\n")
+                result = subprocess.run(command, capture_output=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                book = load_workbook(folder / "multi.xlsx")
+                self.assertEqual(list(book["Records"].values)[1:],
+                                 [("001", "A", "North\nEast"), ("002", "B", "South"), ("003", "C", "West")])
+                self.assertEqual(book["Summary"]["C2"].value, 3)
+                book.close()
+
     def test_demo_five_templates_preserve_identifiers_without_evaluating_text(self):
         records = self.root / "新输入.csv"
         records.write_text("id,group,reading_mm\n=1+2,A,1\n03-04,B,0\n00004,A,\n", encoding="utf-8")

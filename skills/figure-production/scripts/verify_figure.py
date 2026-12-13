@@ -293,6 +293,24 @@ def check_fonts(path, requested):
         raise ValueError("--font-family requires a PDF or SVG file")
 
 
+def recorded_ppi(image):
+    """Return both physical densities or None if the file does not declare them."""
+    try:
+        if image.format == "TIFF":
+            # Pillow may supply 1 for missing axes. Require both resolution
+            # tags and an explicit unit (inches or centimetres).
+            tags = image.tag_v2
+            factor = {2: 1.0, 3: 2.54}.get(tags.get(296))
+            if factor is None or 282 not in tags or 283 not in tags:
+                return None
+            ppi = tuple(float(tags[key]) * factor for key in (282, 283))
+        else:
+            ppi = tuple(float(value) for value in image.info.get("dpi", ()))
+    except (TypeError, ValueError, ZeroDivisionError, OverflowError):
+        return None
+    return ppi if len(ppi) == 2 and all(math.isfinite(v) and v > 0 for v in ppi) else None
+
+
 def inspect_file(path, args):
     path = path.resolve(strict=True)
     need(path.is_file(), f"Expected a figure file: {path}")
@@ -323,7 +341,8 @@ def inspect_file(path, args):
     else:
         with Image.open(path) as image:
             need(image.format == raster_format[suffix], f"Suffix and raster format disagree: {image.format}")
-            need(image.n_frames == 1, f"Expected a single raster frame, found {image.n_frames}")
+            frames = getattr(image, "n_frames", 1)
+            need(frames == 1, f"Expected a single raster frame, found {frames}")
             image.load()
             expected_compression = {"PNG": "DEFLATE", "JPEG": "JPEG", "TIFF": "unknown"}[image.format]
             print(f"{image.format}: {image.width} × {image.height} px, {image.mode}, "
@@ -333,16 +352,13 @@ def inspect_file(path, args):
                 need(image.size == tuple(args.pixels), f"Raster pixel dimensions differ from {args.pixels}")
             if args.mode:
                 need(image.mode == args.mode, f"Raster colour mode differs from {args.mode}")
-            try:
-                ppi = tuple(float(value) for value in image.info.get("dpi", ()))
-            except (TypeError, ValueError, ZeroDivisionError, OverflowError):
-                ppi = ()
-            if len(ppi) == 2 and all(math.isfinite(v) and v > 0 for v in ppi):
+            ppi = recorded_ppi(image)
+            if ppi:
                 print(f"Recorded resolution: {ppi[0]:g} × {ppi[1]:g} ppi")
                 dimensions = tuple(n * 25.4 / v for n, v in zip(image.size, ppi))
                 print(f"Size at recorded resolution: {dimensions[0]:g} × {dimensions[1]:g} mm")
             else:
-                ppi, dimensions = None, None
+                dimensions = None
                 print("Raster resolution metadata is unavailable.")
             if args.min_ppi:
                 # PNG stores integer pixels per metre, so allow the corresponding rounding error.
@@ -374,10 +390,11 @@ def artwork(spec, location):
              f"{name} page size {dims} differs from declared {spec.mm} mm")
     for ext, fmt in ((".png", "PNG"), (".tiff", "TIFF")):
         with Image.open(location / (spec.stem + ext)) as image:
-            need(image.format == fmt and image.n_frames == 1 and image.size == spec.pixels,
-                 f"{fmt} format, frames or pixel size differs: {image.format}, {image.n_frames}, {image.size}")
-            dpi = image.info.get("dpi", ())
-            need(len(dpi) == 2 and all(abs(float(v)-spec.dpi) < .1 for v in dpi), f"{fmt} dpi: {dpi}")
+            frames = getattr(image, "n_frames", 1)
+            need(image.format == fmt and frames == 1 and image.size == spec.pixels,
+                 f"{fmt} format, frames or pixel size differs: {image.format}, {frames}, {image.size}")
+            dpi = recorded_ppi(image)
+            need(dpi and all(abs(v-spec.dpi) < .1 for v in dpi), f"{fmt} dpi: {dpi}")
             image.load()
 
 

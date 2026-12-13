@@ -1,6 +1,7 @@
 """Editable SVG comparison example, using a user-provided UTF-8 CSV/TSV."""
 import argparse
 import csv
+import sys
 from math import ceil, isfinite
 from pathlib import Path
 import unicodedata
@@ -43,7 +44,35 @@ def width_hint(label):
     return sum(1.1 if unicodedata.east_asian_width(ch) in ("W", "F") else .76 for ch in label)
 
 
+def panel_letter(index):
+    letters = ""
+    number = index + 1
+    while number:
+        number, digit = divmod(number - 1, 26)
+        letters = chr(65 + digit) + letters
+    return letters
+
+
+def align_panel_rows(rows):
+    """Align comparable categories without inferring paired observations."""
+    orders = {}
+    aligned = {}
+    for group, records in rows.items():
+        by_label = {record[0]: record for record in records}
+        if len(by_label) != len(records):
+            print(f"分组 {group} 的标签重复，保留该组原序，请勿按行比较。", file=sys.stderr)
+            aligned[group] = records
+            continue
+        order = orders.setdefault(frozenset(by_label), tuple(by_label))
+        aligned[group] = [by_label[label] for label in order]
+    if len(orders) > 1:
+        print("各组标签集合不同，仅对齐集合相同的组。请按标签核对，勿跨集合按行比较。", file=sys.stderr)
+    return aligned
+
+
 def draw(rows, style, title):
+    if style == "panels" and len(rows) > 1:
+        rows = align_panel_rows(rows)
     width, pt, accent, ink, grid = STYLES[style]
     # Compose in typographic points. Never shrink the text to fit longer labels.
     mm = 25.4 / 72
@@ -79,7 +108,7 @@ def draw(rows, style, title):
 
     text(pad, 2.15 * pt, title, f'font-size="{pt*1.22}" font-weight="bold"')
     for j, (name, records) in enumerate(rows.items()):
-        title_label = (f"{chr(65+j)}   " if cols > 1 and j < 26 else "") + name
+        title_label = (f"{panel_letter(j)}   " if cols > 1 else "") + name
         if width_hint(title_label) * pt > panel_width:
             raise ValueError("分组标签过宽，请调整为单栏或使用已确认的简称。")
         svg.append(f'<g id="group-{j+1}" transform="translate({pad+(j%cols)*(panel_width+pad):.4f} {3.7*pt+j//cols*band:.3f})">')

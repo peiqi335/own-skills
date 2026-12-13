@@ -84,6 +84,37 @@ def check_public(folder):
         book.close()
 
 
+class TableTemplate(unittest.TestCase):
+    def test_reader_layout_and_cached_results(self):
+        path = ASSETS / "supplementary-table-template.xlsx"
+        book = load_workbook(path)
+        self.addCleanup(book.close)
+        records, summary = book.worksheets
+        self.assertEqual(summary["B5"].value, "Share with length\n≥10 mm (%)")
+        self.assertEqual(summary.row_dimensions[5].height, 31.5)
+        for sheet in (records, summary):
+            self.assertEqual(sheet.sheet_view.zoomScale, 100)
+            self.assertTrue(sheet.sheet_view.showGridLines)
+            self.assertEqual(sheet.sheet_format.defaultRowHeight, 15.75)
+            for row in sheet:
+                for cell in row:
+                    if cell.value is None:
+                        continue
+                    with self.subTest(sheet=sheet.title, cell=cell.coordinate):
+                        self.assertEqual(cell.font.name, "Times New Roman")
+                        self.assertEqual(cell.font.sz, 11)
+                        self.assertFalse(cell.font.bold)
+                        self.assertEqual(cell.alignment.vertical, "center")
+                        self.assertTrue(cell.alignment.wrap_text)
+                        side = "right" if cell.data_type in ("n", "f") else "left"
+                        self.assertEqual(cell.alignment.horizontal, side)
+        cached = load_workbook(path, data_only=True)
+        self.addCleanup(cached.close)
+        for address, expected in {"B2": 2, "B3": 1, "B6": 2 / 3, "B7": 1}.items():
+            self.assertEqual(summary[address].data_type, "f")
+            self.assertAlmostEqual(cached[summary.title][address].value, expected)
+
+
 class TableDelivery(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

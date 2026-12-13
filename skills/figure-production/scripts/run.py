@@ -50,7 +50,7 @@ def main():
     commands = cli.add_subparsers(dest="action", required=True)
     commands.add_parser("doctor", help="检查依赖").add_argument("--json", action="store_true")
     demo = commands.add_parser("demo", help="在全新目录生成可编辑示例")
-    demo.add_argument("--input", type=Path, default=ROOT / "examples/records.csv", help="UTF-8 CSV 或 TSV")
+    demo.add_argument("--input", type=Path, help="UTF-8 CSV 或 TSV")
     demo.add_argument("--output", type=Path, help="新建目录，省略时在当前工作区自动命名")
     demo.add_argument("--style", choices=STYLES, default=STYLES[0])
     check = commands.add_parser("check", help="按原有检查器选项检查 FILE")
@@ -65,7 +65,10 @@ def main():
     folder = args.output or Path.cwd() / f"{SKILL}-demo-{uuid4().hex[:8]}"
     if folder.exists() or folder.is_symlink():
         cli.error("为保护已有文件，请使用尚不存在的输出目录。")
-    cmd = [*base, ROOT / "examples" / DEMO, args.input, folder, "--style", args.style]
+    source = args.input or ROOT / "examples/records.csv"
+    cmd = [*base, ROOT / "examples" / DEMO, source, folder, "--style", args.style]
+    if args.input is None:
+        cmd.extend(["--title", "Readings (mm)"])
     if subprocess.call(cmd):
         return 1
     output = folder / (args.style + ".svg")

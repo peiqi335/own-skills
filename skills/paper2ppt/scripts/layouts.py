@@ -36,6 +36,7 @@ def markdown_pages(text):
         _, title, prose = chunks[index:index + 3]
         lines, table, spoken = [], [], []
         in_table = False
+        table_line = 0
         for line in prose.splitlines():
             line = line.strip()
             if not line:
@@ -49,9 +50,13 @@ def markdown_pages(text):
                 if table and not in_table:
                     raise ValueError("同页多表请拆分，不能合并成一张表。")
                 in_table = True
+                table_line += 1
                 fields = [x.strip() for x in line[1:-1].split("|")]
-                if not all(re.fullmatch(r":?-{3,}:?", x) for x in fields):
-                    table.append(fields)
+                if table_line == 2 and all(re.fullmatch(r":?-{3,}:?", x) for x in fields):
+                    if len(fields) != len(table[0]):
+                        raise ValueError("表头与分隔行的列数不一致，请核对来源。")
+                    continue
+                table.append(fields)
             elif line.startswith("#") or "![" in line or line.startswith("|"):
                 raise ValueError("复杂章节、图片和表格请用逐页底稿明确指定。")
             else:

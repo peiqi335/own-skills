@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="101.6mm" height="50.8mm" viewBox="0 0 288 144">
+  <title>Spring and autumn readings at three sites</title>
+  <rect width="288" height="144" fill="#FFFFFF" />
+  <g font-family="Arial" font-size="8" fill="#25353A">
+    <text text-anchor="start" font-size="9" font-weight="bold" x="9" y="16">Readings by site (mm)</text>
+    <circle cx="177" cy="13" r="1.75" fill="#006B70" />
+    <text text-anchor="start" x="183" y="16">Spring</text>
+    <rect x="227.25" y="11.25" width="3.5" height="3.5" fill="#AA461F" />
+    <text text-anchor="start" x="235" y="16">Autumn</text>
+    <g id="scale">
+      <text text-anchor="start" font-size="9" font-weight="bold" x="9" y="37">Site</text>
+      <text text-anchor="end" font-size="9" font-weight="bold" x="276" y="37">Change</text>
+      <line stroke-width="0.4" x1="52" y1="43" x2="52" y2="119" stroke="#DFE6E8" />
+      <text text-anchor="middle" x="52" y="37">15</text>
+      <line stroke-width="0.4" x1="82" y1="43" x2="82" y2="119" stroke="#DFE6E8" />
+      <text text-anchor="middle" x="82" y="37">20</text>
+      <line stroke-width="0.4" x1="112" y1="43" x2="112" y2="119" stroke="#DFE6E8" />
+      <text text-anchor="middle" x="112" y="37">25</text>
+      <line stroke-width="0.4" x1="142" y1="43" x2="142" y2="119" stroke="#DFE6E8" />
+      <text text-anchor="middle" x="142" y="37">30</text>
+      <line stroke-width="0.4" x1="172" y1="43" x2="172" y2="119" stroke="#DFE6E8" />
+      <text text-anchor="middle" x="172" y="37">35</text>
+      <line stroke-width="0.4" x1="202" y1="43" x2="202" y2="119" stroke="#DFE6E8" />
+      <text text-anchor="middle" x="202" y="37">40</text>
+    </g>
+    <g id="North">
+      <text text-anchor="start" x="9" y="58">North</text>
+      <line stroke-width="1.0" x1="70" y1="55" x2="88" y2="55" stroke="#82999D" />
+      <circle cx="70" cy="55" r="1.75" fill="#006B70" />
+      <rect x="65" y="44" width="10" height="8" fill="#FFFFFF" />
+      <text text-anchor="middle" fill="#006B70" x="70" y="51">18</text>
+      <rect x="86.25" y="53.25" width="3.5" height="3.5" fill="#AA461F" />
+      <rect x="83" y="58" width="10" height="8" fill="#FFFFFF" />
+      <text text-anchor="middle" fill="#AA461F" x="88" y="65">21</text>
+      <text text-anchor="end" font-size="9" font-weight="bold" x="276" y="58">+3</text>
+    </g>
+    <g id="Central">
+      <text text-anchor="start" x="9" y="84">Central</text>
+      <line stroke-width="1.0" x1="154" y1="81" x2="124" y2="81" stroke="#82999D" />
+      <circle cx="154" cy="81" r="1.75" fill="#006B70" />
+      <rect x="149" y="70" width="10" height="8" fill="#FFFFFF" />
+      <text text-anchor="middle" fill="#006B70" x="154" y="77">32</text>
+      <rect x="122.25" y="79.25" width="3.5" height="3.5" fill="#AA461F" />
+      <rect x="119" y="84" width="10" height="8" fill="#FFFFFF" />
+      <text text-anchor="middle" fill="#AA461F" x="124" y="91">27</text>
+      <text text-anchor="end" font-size="9" font-weight="bold" x="276" y="84">−5</text>
+    </g>
+    <g id="South">
+      <text text-anchor="start" x="9" y="110">South</text>
+      <line stroke-width="1.0" x1="118" y1="107" x2="196" y2="107" stroke="#82999D" />
+      <circle cx="118" cy="107" r="1.75" fill="#006B70" />
+      <rect x="113" y="96" width="10" height="8" fill="#FFFFFF" />
+      <text text-anchor="middle" fill="#006B70" x="118" y="103">26</text>
+      <rect x="194.25" y="105.25" width="3.5" height="3.5" fill="#AA461F" />
+      <rect x="191" y="110" width="10" height="8" fill="#FFFFFF" />
+      <text text-anchor="middle" fill="#AA461F" x="196" y="117">39</text>
+      <text text-anchor="end" font-size="9" font-weight="bold" x="276" y="110">+13</text>
+    </g>
+    <text text-anchor="start" x="9" y="135">Change = autumn − spring (mm)</text>
+  </g>
+</svg>

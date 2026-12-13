@@ -1,5 +1,11 @@
 # 版本索引
 
+## 1.0.1 · 本地修订
+
+总包 1.0.1 包含 figure-production 1.0.3、format-tables 1.0.2、paper2ppt 和 gel-annotation 1.0.1，三个资料技能仍为 1.0.0。修复 JPEG、TIFF 检查和并排图行序，防止附表导入和汇报表格遗漏记录，明确仅定位交付物。发行测试区分随包文件与配对图构建产物。
+
+附表恢复正式排版规范，更新 Excel 母版、英文记录模板和复算示例。制图新增工具选择、视觉设计、配对图及分层验收，恢复合图居中及分组规则，补齐图形、字形和图片验收要求。英文制图记录支持按图件选用参数表和验收表，沿用原检查器。
+
 ## 2026-12-13 · [总包 v1.0.0](https://github.com/peiqi335/own-skills/releases/tag/v1.0.0)
 
 - Windows、macOS 和 Linux 使用同一个 ZIP。新增交互安装、按需准备 Python 环境、状态查询、更新和本地回退。详见[安装指南](docs/bundle-readme.md)。

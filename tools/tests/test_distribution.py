@@ -44,12 +44,21 @@ class Distribution(unittest.TestCase):
                         text = raw.decode('utf-8')
                         self.assertNotRegex(text, r'(?<![\w.-])/(?:home|Users)/[^/\s]+/|/tmp/opencode/')
                     if rel.endswith('.md') and not rel.startswith('assets/'):
+                        # test_seasonal verifies the actual output names of this builder.
+                        generated = set()
+                        if (name, rel) == ('figure-production', 'examples/seasonal/README.md'):
+                            self.assertIn('examples/seasonal/build.py', data)
+                            generated = {f'results/Seasonal.{ext}' for ext in ('svg', 'png', 'pdf', 'tiff')}
                         for target in re.findall(r'\]\(([^)]+)\)', text):
                             target = unquote(target.split('#')[0])
                             if not target or '://' in target:
                                 continue
+                            if target in generated:
+                                generated.remove(target)
+                                continue
                             file = (SKILLS_DIR / name / Path(rel).parent / target).resolve()
                             self.assertIn(file.relative_to(SKILLS_DIR / name).as_posix(), data, rel)
+                        self.assertFalse(generated, f"Missing output links in {rel}: {generated}")
 
     def test_shared_assets_and_independent_versions(self):
         expected = {'__init__.py', 'acquisition.py', 'archive.py', 'cli.py', 'contract.py', 'intake.py', 'svg.py', 'website.py',

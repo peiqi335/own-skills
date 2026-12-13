@@ -33,7 +33,8 @@ def add(sheet, row):
 
 def read(path, numeric):
     with path.open(encoding="utf-8-sig", newline="") as stream:
-        reader = csv.reader(stream, delimiter="\t" if path.suffix.lower() == ".tsv" else ",")
+        reader = csv.reader(stream, delimiter="\t" if path.suffix.lower() == ".tsv" else ",",
+                            strict=True)
         cols = next(reader, [])
         if not cols or len(cols) > 16384 or any(not c.strip() for c in cols) or len(set(cols)) != len(cols):
             raise ValueError("列名为空、重复或列数超过工作表上限。")

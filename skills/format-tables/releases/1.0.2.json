@@ -1,0 +1,31 @@
+{
+  "skill": "format-tables",
+  "version": "1.0.2",
+  "package": "format-tables-1.0.2.skill",
+  "package_sha256": "405221a2c7f8ab807b749acb8628afcebfb43342675621ccdff598f143eae718",
+  "files_sha256": {
+    "LICENSE": "bcddeb728635be48329973cf3ff952c424a391b2d2c4f880e31b29d754368b53",
+    "README.md": "428c20f8c94da049a884d68142efa5ff43ee58e1f3e5b87100279fee3803c357",
+    "SKILL.md": "9671e377737f2a2de6ea492657a1603706a969bb4aa680929f374603da968fae",
+    "VERSION": "9fd28642d3aca191e5c7fc2383cfd6fabb2aac8743f029dabb8989ac584e31bc",
+    "assets/supplementary-table-template.xlsx": "7d2af3a78cde9e7440c1b77882e189b1649ab23b5dee077dfff733be15973d26",
+    "assets/table-readme.md": "1605020b5c19cbbca32ebd299ad06126adacbaf3f7a7e96519bb8493d9541f9b",
+    "assets/templates/detail.xlsx": "c8ebfed15ccc4fd0598ef35d24097ed2cb43623973692be92784f1e22a71bf16",
+    "assets/templates/multi.xlsx": "7420bc20581e01bba4ce4fd6cf92163630b15e0a5fb388cf22acf8cf80217384",
+    "assets/templates/submission.xlsx": "9770d2bb08635c0d410defc781e9801606b2a605137bcfedc811a1297be969f6",
+    "assets/templates/summary.xlsx": "96310d2adf66226b2660e4f90466ae5e806090b06ee2685278cfcee483f9d8a4",
+    "assets/templates/wide.xlsx": "8d9cf93b76a4866acbea3919056f8705e022371c9c6b93edf7c522cc9c7469d0",
+    "examples/README.md": "352001e9f3bb8952b3703769565c0bb94ad18f2a702cdbc2cb94f53fa7550636",
+    "examples/create.py": "993b322d6b6281234138b8c26d23422b48fc27096526096517f9c9645b3ddeb4",
+    "examples/make_workbook.py": "7adb603e21bf0a3c8df41da03d1a295abee1a71955e345a95fbd48bce4945c82",
+    "examples/records.csv": "0ea5b6672b1e3ea2ef5a2f08a6b405ea59cfbc5e7c847f6a077cd90981455238",
+    "examples/records.md": "2879220b5d381d487b6d4a391a64a7170f901f28b5b7215a5e8a64bee6196fe2",
+    "references/layout.md": "7f80760920444e20fa64267e2aa11945f0a791951886f34ac67783239daa51f2",
+    "references/scenarios.md": "d149a643e37aa7559088f6a0284e28305d5d2f9caa6e22bc99973ec253e2714b",
+    "references/strict-delivery.md": "fbcbd6de5e515b06e9358cd1e721f9f6ac2db1d40315b11448ee483c7aca45b4",
+    "references/submission.md": "0aff418aeb5b42677ff2fd228e26a46fbb7e2983e00a633259edd6f538e5f93e",
+    "requirements.txt": "3ea1bb906299fd63b6a93bef84f243f6fb8b99ca3aa42a77b7e55d503bf98347",
+    "scripts/run.py": "2d30be734aca0a51b084b3049e7065fbfef59f899a8abae8abfb0956113498dd",
+    "scripts/verify_table.py": "8a2d9d17a52f4eec9b2d333a31af40a61fcc3c46f51f1d1b14f5fda2cc1bbffd"
+  }
+}
