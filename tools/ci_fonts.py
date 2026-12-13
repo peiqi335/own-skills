@@ -19,6 +19,8 @@ def configure(directory):
     # Resolve the basename via the native search path, including Windows drive letters.
     settings = {'FONTCONFIG_FILE': config.name, 'FONTCONFIG_PATH': str(root)}
     if os.name == 'nt':
+        if not Path(sys.executable).samefile(Path(os.environ['pythonLocation']) / 'python.exe'):
+            raise RuntimeError(f'Unexpected CI interpreter: {sys.executable}')
         env = {**os.environ, **settings}
         for command in (['where.exe', 'fc-match'], ['fc-scan', '-f', '%{family}', fonts['Regular']],
                         ['fc-cache', '-f', '-v', directory.resolve()], ['fc-list']):

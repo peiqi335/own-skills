@@ -70,7 +70,10 @@ jobs:
           $bin = Join-Path $env:MSYS_ROOT 'ucrt64\bin'
           if (!(Test-Path "$bin\fc-match.exe")) { throw "Missing fc-match in $bin" }
           "CAIROCFFI_DLL_DIRECTORIES=$bin" >> $env:GITHUB_ENV
+          # UCRT64 also ships python.exe. Keep setup-python first for tests and pip.
           $bin >> $env:GITHUB_PATH
+          "$env:pythonLocation\Scripts" >> $env:GITHUB_PATH
+          $env:pythonLocation >> $env:GITHUB_PATH
       - name: Get CJK test fonts only
         if: runner.os != 'Linux'
         uses: actions/checkout@v4
