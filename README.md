@@ -1,6 +1,6 @@
 # own-skills · 科研工作流技能集
 
-裴崎维护的 7 个中文科研技能，均可单独安装。[下载统一安装包 v1.0.0](https://github.com/peiqi335/own-skills/releases/download/v1.0.0/own-skills-v1.0.0.zip)。点击技能名查看用法与交付，或先看[安装与启动](#安装与启动)。
+裴崎维护的 7 个中文科研技能，均可单独安装。[下载统一安装包 v1.0.1](https://github.com/peiqi335/own-skills/releases/download/v1.0.1/own-skills-v1.0.1.zip)。点击技能名查看用法与交付，或先看[安装与启动](#安装与启动)。
 
 ## 技能总览
 
@@ -234,8 +234,6 @@ GDV 严格证据图/
 
 ### 05 科研制图
 
-仓库中的制图技能已更新到 **1.0.3**，页首已发布的 1.0.0 安装包仍含旧版。新版可按[源码安装说明](#安装与启动)选择 `figure-production` 和版本 `1.0.3`。
-
 #### 制图规则
 
 先确定读者需要比较什么、图放在哪里、最终交什么。保留关键对照、反例和结论边界。若指定画法影响科学含义，说明影响和可选方案，不自行调整筛选条件、分析口径或论文结论。
@@ -435,8 +433,6 @@ Figure_X/
 
 ### 06 科研制表
 
-仓库中的 `format-tables` 已更新到 **1.0.2**。页首已发布的 1.0.0 安装包仍含旧版。可按[源码安装说明](#安装与启动)选择新版。
-
 以正式科研附表为主。每张工作表回答一个清楚的问题，保留支持正文或图件的分组、对照、例外和点名记录。清单本身是成果时保留全部成员。完整中间记录和核查材料放在证据目录。
 
 #### 制表规则
@@ -614,7 +610,7 @@ Table_S1/
 
 ## 安装与启动
 
-**[统一安装包 v1.0.0](https://github.com/peiqi335/own-skills/releases/tag/v1.0.0)**　Windows、macOS 和 Linux 共用 `own-skills-v1.0.0.zip`，可用同页的 `SHA256SUMS` 校验。先安装 Python 3.10 或更高版本，完整解压 ZIP，打开对应的 `安装-Windows.bat`、`安装-macOS.command` 或 `安装-Linux.sh`。选择全部或部分技能、客户端和目标项目。安装器会按需联网安装 Python 依赖并自检。无法双击时，参见[终端启动与环境排查](docs/bundle-readme.md)。
+**[统一安装包 v1.0.1](https://github.com/peiqi335/own-skills/releases/tag/v1.0.1)**　Windows、macOS 和 Linux 共用 `own-skills-v1.0.1.zip`，可用同页的 `SHA256SUMS` 校验。先安装 Python 3.10 或更高版本，完整解压 ZIP，打开对应的 `安装-Windows.bat`、`安装-macOS.command` 或 `安装-Linux.sh`。选择全部或部分技能、客户端和目标项目。安装器会按需联网安装 Python 依赖并自检。无法双击时，参见[终端启动与环境排查](docs/bundle-readme.md)。
 
 **已有 `.skill` 包**　用 ZIP 工具解压，把完整的技能文件夹放到目标项目的 `.agents/skills/` 下。以凝胶标注为例，路径应为 `.agents/skills/gel-annotation/SKILL.md`，同一层还有 `README.md`、`VERSION` 和 `LICENSE`。
 
