@@ -1,0 +1,32 @@
+{
+  "skill": "primer-blast",
+  "version": "2.0.0",
+  "package": "primer-blast-2.0.0.skill",
+  "package_sha256": "3f4c2d9f1031cb056109b0ce9bb08b07e846d40c207c2930c640e00b543377cd",
+  "files_sha256": {
+    "LICENSE": "bcddeb728635be48329973cf3ff952c424a391b2d2c4f880e31b29d754368b53",
+    "README.md": "beef27e43c0eca1ea5b66106a55a3560c1757626da332e9038b2c87768b9581c",
+    "SKILL.md": "fe17d7ecaee65c4655cbee755bb6cbd0d7ce05a0dd31c1cb9443d595f7cba538",
+    "VERSION": "c28fcca53637bc88e124af1725df13cb98c69dedefd62fb3cdbe1cdb6b760624",
+    "agents/openai.yaml": "d660b7a3c0c3c28bb3b4329755b5652620c84b7b5ea727dfe5740ca8994f21da",
+    "assets/primer-report.css": "27bcae82189c2ea9903951864d20429adbfaa392fb5d27c96f12cc1db61299f9",
+    "assets/templates/report.html": "a24bb6490421a6d9a677146030930c34dba1327b9a6fa2572149007923a434f7",
+    "examples/north.html": "e045dc3881557007de28d0e8acac947548b3b636cba5310e9aebdd8c86bbc0ee",
+    "examples/south.html": "3d1e1f8c5a1e78c9ab5d0acc22546cb6f6e9bf550d3fc008fd1144dbdf40a18b",
+    "references/reports.md": "ae935cfceaafaee5e2a7439a271cee988038b52b8a36ea68d6c6f219e2e7e57b",
+    "scripts/primer_reader.py": "b025ac735e96f5f6be4ab573c575ab00e6e903deac7d682caa809b841cebd574",
+    "scripts/provider.py": "030a0b1244739441db4f376734de38423595bd4c64ec1aff7a8c84d07926093f",
+    "scripts/run.py": "881cf46f4c30b6ba842c97d57b378c168fadd69e29c504a7744b87a7d5e33508",
+    "scripts/shared/INTERFACE.md": "0cc2e19fe1bd12feb4106d794241509bf5181c345f5c236c5d82dc642b29a544",
+    "scripts/shared/__init__.py": "8b1d6afcd91cd65e4d5b65be3d02e89a7afecb5db7e228643356caeb93e3e5c7",
+    "scripts/shared/acquisition.py": "f4285ae13bd3ed291a81bc2daeb7d88af6d17d3d511ffd35e652ccf8dd9b6735",
+    "scripts/shared/archive.py": "ecc05cb721a2a2df9f1b32b18bf6a9df3b822966ad1eefd98a3be56b0ddd77cc",
+    "scripts/shared/assets/site.css": "2b5a0f31ae569954019b9609703cc382e3accacbaaee72f971bb4b1b737630dc",
+    "scripts/shared/assets/site.js": "36dfdd6330b752d28c6fdfc059bf5a758c8d56e0648b7d8b1010d4c6e7e630f8",
+    "scripts/shared/cli.py": "76c37d849f779487d03505bfe0f9a6e97d1ffc9d702bbc45245252e86951f103",
+    "scripts/shared/contract.py": "f7043d64604b58de4197f889fdacad37201781201feeca73e547bea147e68b04",
+    "scripts/shared/intake.py": "2934957bf93652f74e92157e0b2fbd4682392ed4c0ee1787404e10f8daf78e90",
+    "scripts/shared/svg.py": "01d9bbadc279ecad278e0ff6cb818efe21dab6d0c67443a656efb41d801725f7",
+    "scripts/shared/website.py": "a894c2839d56f517e66cbfc8d16e26ed3f9b1e0dfa3857abc033eff9b8a7c1a6"
+  }
+}

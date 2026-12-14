@@ -1,6 +1,8 @@
 # 版本索引
 
-## 总包 v2.0.0 · 候选，尚未发布
+## 2026-12-14 · [总包 v2.0.0](https://github.com/peiqi335/own-skills/releases/tag/v2.0.0)
+
+[三系统自动验收](https://github.com/peiqi335/own-skills/actions/runs/49266328160)通过。见[总包定档清单](releases/2.0.0.json)。
 
 primer-blast、blastn、gdv 升至 2.0.0，改为手动调用。原先只描述任务的用户需显式选择技能。paper2ppt 转入试验区，本版不再随包提供。其余三个技能沿用 v1.0.1 总包中的版本，仍支持自动调用。现有项目不自动切换，早期本地开发版 2.0.2 见[迁移说明](docs/maintenance.md#三个资料技能)。
 

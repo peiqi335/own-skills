@@ -1,6 +1,6 @@
 # own-skills · 科研工作流技能集
 
-裴崎维护的 6 个正式科研技能，均可单独安装。当前源码为 v2.0.0 候选，尚未发布。[下载已发布的统一安装包 v1.0.1](https://github.com/peiqi335/own-skills/releases/download/v1.0.1/own-skills-v1.0.1.zip)。点击技能名查看用法与交付，或先看[安装与启动](#安装与启动)。
+裴崎维护的 6 个正式科研技能，均可单独安装。[下载已发布的统一安装包 v2.0.0](https://github.com/peiqi335/own-skills/releases/download/v2.0.0/own-skills-v2.0.0.zip)。点击技能名查看用法与交付，或先看[安装与启动](#安装与启动)。
 
 ## 技能总览
 
@@ -526,7 +526,7 @@ Table_S1/
 
 ## 安装与启动
 
-**[统一安装包 v1.0.1](https://github.com/peiqi335/own-skills/releases/tag/v1.0.1)**　Windows、macOS 和 Linux 共用 `own-skills-v1.0.1.zip`，可用同页的 `SHA256SUMS` 校验。先安装 Python 3.10 或更高版本，完整解压 ZIP，打开对应的 `安装-Windows.bat`、`安装-macOS.command` 或 `安装-Linux.sh`。选择全部或部分技能、客户端和目标项目。安装器会按需联网安装 Python 依赖并自检。无法双击时，参见[终端启动与环境排查](docs/bundle-readme.md)。
+**[统一安装包 v2.0.0](https://github.com/peiqi335/own-skills/releases/tag/v2.0.0)**　Windows、macOS 和 Linux 共用 `own-skills-v2.0.0.zip`，可用同页的 `SHA256SUMS` 校验。先安装 Python 3.10 或更高版本，完整解压 ZIP，打开对应的 `安装-Windows.bat`、`安装-macOS.command` 或 `安装-Linux.sh`。选择全部或部分技能、客户端和目标项目。安装器会按需联网安装 Python 依赖并自检。无法双击时，参见[终端启动与环境排查](docs/bundle-readme.md)。
 
 **已有 `.skill` 包**　用 ZIP 工具解压，把完整的技能文件夹放到目标项目的 `.agents/skills/` 下。以凝胶标注为例，路径应为 `.agents/skills/gel-annotation/SKILL.md`，同一层还有 `README.md`、`VERSION` 和 `LICENSE`。
 
@@ -583,7 +583,7 @@ py -3 -X utf8 tools/distribute.py install gel-annotation `
 
 ## 更多文档与许可
 
-[paper2ppt](experimental/paper2ppt/guide.md) 已转入试验区，不含在 v2.0.0 候选包中。旧版安装不受影响。
+[paper2ppt](experimental/paper2ppt/guide.md) 已转入试验区，不含在 v2.0.0 安装包中。旧版安装不受影响。
 
 总包和六个技能分别编号。安装器更新时按技能版本比较。参见[版本索引](CHANGELOG.md)、[维护与构建](docs/maintenance.md)、[本机验收](docs/validation.md)、[客户端验收场景](docs/client-checks.md)和[共享接口](shared/INTERFACE.md)。
 
