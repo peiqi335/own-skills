@@ -1,6 +1,6 @@
 # own-skills · 科研工作流技能集
 
-裴崎维护的 7 个中文科研技能，均可单独安装。[下载统一安装包 v1.0.1](https://github.com/peiqi335/own-skills/releases/download/v1.0.1/own-skills-v1.0.1.zip)。点击技能名查看用法与交付，或先看[安装与启动](#安装与启动)。
+裴崎维护的 6 个正式科研技能，均可单独安装。当前源码为 v2.0.0 候选，尚未发布。[下载已发布的统一安装包 v1.0.1](https://github.com/peiqi335/own-skills/releases/download/v1.0.1/own-skills-v1.0.1.zip)。点击技能名查看用法与交付，或先看[安装与启动](#安装与启动)。
 
 ## 技能总览
 
@@ -12,9 +12,10 @@
 | 生产类 | [gdv](#04-gdv) | 整理基因组浏览器里的轨道视图和来源 | 离线图册或严格证据图 |
 | 规则类 | [figure-production](#05-科研制图) | 制作、修改或检查论文单图、面板和合图 | 图件、绘图源文件或母版 |
 | 规则类 | [format-tables](#06-科研制表) | 整理数据、制作投稿附表或填写期刊模板 | 可编辑工作簿、附表说明 |
-| 规则类 | [paper2ppt](#07-单篇文献汇报) | 精读论文，讨论汇报主线和逐页安排，制作幻灯片 | 可编辑 PPTX、讲者备注 |
 
 **生产类**由 AI 整理输入，调用技能自带的专用程序生成并检查成果。**规则类**由 AI 按专业规范和你的要求完成创作，结合模板和检查工具核验成品。
+
+**v2.0.0 调用方式**　`primer-blast`、`blastn`、`gdv` 需要手动选择。凝胶标注、科研制图和科研制表可按任务自动调用，也可手动选择。已发布的 v1.0.1 未限制三个资料技能的自动调用。
 
 ## 生产类技能
 
@@ -66,7 +67,7 @@
 
 #### 技能区别
 
-只有基本信息也可以开始。AI 会先列出缺少的材料。已有完整文件时，直接按下表选择。
+先手动调用需要的技能，例如在 Codex 中输入 `$blastn 把这些 XML 做成结果索引`。只有基本信息也可以开始。AI 会先列出缺少的材料。已有完整文件时，直接按下表选择。
 
 | 想看什么 | 技能 | 线上线索 | 本地材料要求 |
 |---|---|---|---|
@@ -523,91 +524,6 @@ Table_S1/
 
 [查看制表范例](skills/format-tables/examples/README.md) · [查看附表验收规范](skills/format-tables/references/strict-delivery.md)
 
-### 07 单篇文献汇报
-
-#### 汇报规则
-
-默认准备 **15–20 分钟的中文组会汇报**。引导式制作分别确认汇报主线和逐页安排。只指定时长或要求继续讲解时停在讨论阶段，明确要求直接制作后连续完成分页、制作和验收。
-
-**文献精读与内容组织**
-
-| 内容 | 具体规则 |
-|---|---|
-| 精读范围 | 核实论文、图表和补充材料的身份与可读性。完整精读覆盖所给全文、主文图表及补充材料，分开记录读过哪些、展示哪些。区分不适用、原文未报告和本次未取得。 |
-| 汇报主线 | 用一句话提出听众需要判断的问题。按能改变判断的比较、反例与限制组织证据，区分作者主张、原文观察、外部依据和汇报者推断。 |
-| 封面与摘要 | 封面给题名、期刊、年份、作者团队和必要单位。期刊封面可省略，不仿制。需要影响因子时核对来源和指标年份。摘要需要双语对照时给原文与准确翻译，可拆页。 |
-| 引言与正文 | 从尚未解决的问题切入。正文一页回答一个问题，先讲读图条件，再指出比较对象、关键数据和结论边界。 |
-| 结论与启示 | 作者结论原文与中文归纳分开呈现。说明方法贡献和可借鉴之处，不把有限重复推成概率保证，也不把可借鉴的方法写成本课题已验证的性能。 |
-
-**原图与原表**
-
-| 材料 | 允许的处理与限制 |
-|---|---|
-| 结果图、机制图、图形摘要 | 仅取自指定论文及补充材料。比较源包、PDF 内嵌图和对应区域渲染，按最终显示时的文字、线条和完整性选择。禁止生成替代图、重绘数据或重建机制图。 |
-| 局部讲解 | 保留采用图表的完整版本，可忠实裁切、等比缩放或另附局部放大。保留原图号和标注，不裁去反例或改变颜色含义。选用全图展示配置时，未上正文的完整图表放备份页。 |
-| 原始表格 | 文本、Markdown 和电子表格优先做成可编辑表，逐格核对表头、行列、精度和脚注。PDF 或图片中的原表保留原样图，另做转录时注明出处、逐格核对并附原件。 |
-| 辅助表格 | 可归纳分组、配样、术语和标准对照，注明来源位置及归纳性质。不得替代原始结果或据原表数值重新绘图取代原图。 |
-
-**页面设计与讲述**
-
-| 项目 | 具体规则 |
-|---|---|
-| 版式 | 优先沿用指定模板。新建时可用 16∶9 白底深色标题。深蓝标题栏、右上问题归属和无页脚属于可选项目配置。 |
-| 必须上屏 | 实验研究交代适用的样本、分组、处理、测量与重复。算法评测交代测试集、评价划分、基线与指标。读懂结果所需的前提及改变结论的限制必须在对应页可见。 |
-| 缩写与数字 | 首次出现时解释本文中的含义。公式注明符号、单位、分母和必要计算关系。多个数值用对象名或列名标明顺序，跨页保持一致。 |
-| 页面与备注 | 正文和辅助表可编辑。页面解释原图未交代的条件及比较结果，避免照抄长图注。备注提供能直接讲述的内容、详细推导和原文出处。 |
-| 修订与验收 | 以最新 PPTX、备注和媒体为准，修改前留恢复点。旧脚本未吸收手改时不得覆盖重建。逐页核对图文对应、讲述和实际渲染，说明无法查看的页面。 |
-
-#### 结果交付
-
-**完整引导任务**按阶段保存记录，打开 `汇报/` 中的 PPTX 即可查看幻灯片和讲者备注。
-
-```text
-文献汇报/第一作者_年份_简短题名/
-├── 00.任务进度.md          论文身份、材料范围、当前阶段、待答点和当前稿
-├── 01.精读笔记.md          摘要、引言、主线、正文图表、答疑和阅读覆盖
-├── 02.讨论与汇报主线.md    选材取舍、证据顺序、确认记录及历史方案
-├── 03.逐页安排.md          标题、问题、图表、上屏解释、限定、备注与时间
-├── 04.原图清单.md          来源、提取方式、采用文件及目标页
-├── 05.验收记录.md          文件哈希、逐页目检、修订与未核项
-├── 讲解图/                 精读时按需保存
-├── 原图/                   实际用于汇报的原始图件
-└── 汇报/
-    ├── 第一作者_年份_文献汇报_工作稿.pptx    制作中可用
-    └── 第一作者_年份_文献汇报_v01.pptx       首次正式交付示例
-```
-
-<details>
-<summary>展开续做、修改、重建和不同场次的文件结构</summary>
-
-```text
-第一作者_年份_简短题名/
-├── .checkpoints/           修改前的恢复副本，默认按输入哈希命名
-├── 构建/                   需要脚本再生时保留构建源、输入资产和当前稿哈希
-├── 汇报/
-│   └── 第一作者_年份_文献汇报_v02.pptx    正式交付后修订示例
-└── 场次/<场次名>/          明确要求另做场次时建立，共享原任务 00、01
-    ├── 02.讨论与汇报主线.md
-    ├── 03.逐页安排.md
-    ├── 04.原图清单.md
-    ├── 05.验收记录.md
-    ├── 原图/
-    └── 汇报/
-```
-
-工作稿持续迭代，正式版使用未占用的递增版本号。已有自定义文件名或明确要求就地修改时沿用当前路径。原论文留在原处，预览、联系表和中转 PDF 放临时目录。
-
-</details>
-
-| 限定任务 | 交付范围 |
-|---|---|
-| 只精读、答疑或讨论 | 讲解、笔记或约定的主线与分页方案，按实际阶段保存，不制作 PPTX |
-| 短时汇报或直接制作 | 可编辑 PPTX，必要的出处、选材依据和核查情况可并入备注及交付说明 |
-| 只要成品 | 仅交带讲者备注的 PPTX，默认不附独立讲稿、PDF、XLSX 或重复台账 |
-| 续做、局部修订或只检查 | 续做沿用当前记录，修订仅改授权范围并同步受影响的记录。只检查时交付指定项目的核查结果 |
-
-[查看页面设计](skills/paper2ppt/references/slide-design.md) · [查看原图规范](skills/paper2ppt/references/original-figures.md) · [查看任务文件与版本规则](skills/paper2ppt/references/task-files.md)
-
 ## 安装与启动
 
 **[统一安装包 v1.0.1](https://github.com/peiqi335/own-skills/releases/tag/v1.0.1)**　Windows、macOS 和 Linux 共用 `own-skills-v1.0.1.zip`，可用同页的 `SHA256SUMS` 校验。先安装 Python 3.10 或更高版本，完整解压 ZIP，打开对应的 `安装-Windows.bat`、`安装-macOS.command` 或 `安装-Linux.sh`。选择全部或部分技能、客户端和目标项目。安装器会按需联网安装 Python 依赖并自检。无法双击时，参见[终端启动与环境排查](docs/bundle-readme.md)。
@@ -643,13 +559,13 @@ py -3 -X utf8 tools/distribute.py install gel-annotation `
 
 </details>
 
-**打开目标项目的新会话**，直接说需求，或按客户端习惯点名技能。首次试用可以说「检查 gel-annotation 能否运行，给我看随包示例」。
+**打开目标项目的新会话**，按下表点名技能。三个资料技能自 v2.0.0 起改为手动调用，其他三个也可直接说需求。首次试用可以说「检查 gel-annotation 能否运行，给我看随包示例」。
 
 | 客户端 | 如何调用 |
 |---|---|
-| [Codex](https://learn.chatgpt.com/docs/build-skills) | 输入 `$gel-annotation`，附上图片和记录。 |
-| [OpenCode V1](https://opencode.ai/v1/docs/skills/) | 在项目对话中点名 `gel-annotation`。支持[新版语法](https://opencode.ai/docs/skills/)时可用 `@gel-annotation`。 |
-| [Google Antigravity 桌面端](https://antigravity.google/docs/skills/) | 在消息框输入 `/gel-annotation`，或直接描述任务。 |
+| [Codex](https://learn.chatgpt.com/docs/build-skills) | 输入 `$blastn` 并说明需求。三个手动技能通过 `agents/openai.yaml` 关闭隐式调用。 |
+| [OpenCode V1](https://opencode.ai/v1/docs/skills/) | 明确要求使用 `blastn` 技能，V1 不保证屏蔽自动调用。[V2](https://opencode.ai/docs/skills/) 用 `@blastn`，读取 `disable-model-invocation: true`。 |
+| [Google Antigravity 桌面端](https://antigravity.google/docs/skills/) | 输入 `/blastn`。此处依靠技能描述提示手动选择，无法保证屏蔽自动调用。 |
 
 ### 环境与项目偏好
 
@@ -660,13 +576,15 @@ py -3 -X utf8 tools/distribute.py install gel-annotation `
 
 - 两个 BLAST 离线工具仅需 Python 标准库。凝胶标注需要[中文字体和绘图依赖](skills/gel-annotation/README.md#首次使用)。GDV 制图需要[系统 Cairo 和相关依赖](skills/gdv/README.md#依赖与初次运行)。
 - PDF 页面尺寸检查使用 pypdf。完整四格式校样另需 Inkscape 和 Poppler。Bubblewrap 隔离重建与 GDV 进程映射审计仅在受支持的 Linux 环境启用。
-- 表格按需使用 Excel、Calc 或 WPS 查看。文献汇报需要可编辑幻灯片制作和渲染能力，本地提取 PDF 内容时另需 PyMuPDF。
-- 三个资料技能按本次要求、材料登记和内置默认执行。其他技能优先采用本次要求，再依次参考选定的项目配置、已确认的任务约定和公共默认值。详见[凝胶](skills/gel-annotation/references/records.md#版式)、[制图](skills/figure-production/references/strict-delivery.md)、[附表](skills/format-tables/references/strict-delivery.md)和[文献汇报](skills/paper2ppt/references/project-profile.md)。
+- 表格按需使用 Excel、Calc 或 WPS 查看。
+- 三个资料技能按本次要求、材料登记和内置默认执行。其他技能优先采用本次要求，再依次参考选定的项目配置、已确认的任务约定和公共默认值。详见[凝胶](skills/gel-annotation/references/records.md#版式)、[制图](skills/figure-production/references/strict-delivery.md)、[附表](skills/format-tables/references/strict-delivery.md)。
 
 </details>
 
 ## 更多文档与许可
 
-总包和七个技能分别编号。安装器更新时按技能版本比较。参见[版本索引](CHANGELOG.md)、[维护与构建](docs/maintenance.md)、[本机验收](docs/validation.md)、[客户端验收场景](docs/client-checks.md)和[共享接口](shared/INTERFACE.md)。
+[paper2ppt](experimental/paper2ppt/guide.md) 已转入试验区，不含在 v2.0.0 候选包中。旧版安装不受影响。
+
+总包和六个技能分别编号。安装器更新时按技能版本比较。参见[版本索引](CHANGELOG.md)、[维护与构建](docs/maintenance.md)、[本机验收](docs/validation.md)、[客户端验收场景](docs/client-checks.md)和[共享接口](shared/INTERFACE.md)。
 
 [技能源码](skills/)与[共享组件](shared/)中的原创代码及配套文档采用 [MIT 许可](LICENSE)。第三方材料和用户输入的权利归属见[资源登记](docs/assets.md)。

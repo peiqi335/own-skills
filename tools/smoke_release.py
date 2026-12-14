@@ -66,7 +66,7 @@ def check_installed(skill, project, name):
                            for r in result['records'])):
             raise RuntimeError(f'{name} 缺少可阅读的独立成果')
     else:
-        extensions = {'format-tables':'.xlsx', 'paper2ppt':'.pptx',
+        extensions = {'format-tables':'.xlsx',
                       'figure-production':'.svg', 'gel-annotation':'.png'}
         if not any(f.stat().st_size for f in output.glob('*'+extensions[name])):
             raise RuntimeError(f'{name} 缺少演示成品')

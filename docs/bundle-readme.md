@@ -14,7 +14,13 @@
 | macOS | `安装-macOS.command` | `python3 -X utf8 install.py` |
 | Linux | `安装-Linux.sh` | `python3 -X utf8 install.py` |
 
+## 调用技能
+
+`primer-blast`、`blastn` 和 `gdv` 需要手动选择。以 blastn 为例，Codex 输入 `$blastn`，OpenCode V2 输入 `@blastn`，Antigravity 输入 `/blastn`，OpenCode V1 在对话中明确要求使用该技能。Antigravity 和 OpenCode V1 不保证屏蔽自动调用。凝胶标注、科研制图和科研制表可直接描述任务，也可以点名。
+
 ## 检查、更新和回退
+
+早期本地开发版 2.0.2 的版本号高于三个资料技能的 2.0.0，安装器会拒绝直接降级。请在新项目中独立试装并核对定制与历史成果，保留原安装。
 
 重新打开安装器，选择操作并指向原来的项目或技能目录。更新时使用新下载的总包。先检查版本和本地修改，保存需要保留的定制内容。更新不会自动合并这些修改。回退使用本机备份，请保留技能目录旁的 `own-skills-backups` 和 `own-skills-env`。
 

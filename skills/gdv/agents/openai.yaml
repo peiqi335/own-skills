@@ -1,0 +1,7 @@
+interface:
+  display_name: "GDV 图件"
+  short_description: "手动调用，核查轨道图来源，制作离线图册或证据图"
+  default_prompt: "使用 $gdv，按我的要求核对材料和交付范围。"
+
+policy:
+  allow_implicit_invocation: false

@@ -1,6 +1,7 @@
 ---
 name: blastn
-description: 从只有基础信息的 BLASTN 归档需求、已有 RID 或本地 XML 开始，整理资料清单，经授权取回已有报告，制作命中图、结果表和逐段比对离线页。可与标准成果组站。成对网页交给 primer-blast。
+disable-model-invocation: true
+description: 仅在用户明确调用 blastn 技能时使用。从只有基础信息的 BLASTN 归档需求、已有 RID 或本地 XML 开始，整理资料清单，经授权取回已有报告，制作命中图、结果表和逐段比对离线页。可与标准成果组站。成对网页交给 primer-blast。
 license: MIT
 ---
 

@@ -1,6 +1,7 @@
 ---
 name: primer-blast
-description: 从只有基础信息的 Primer-BLAST 归档需求、已有任务编号或报告网页开始，整理资料清单，接收成对报告，制作官方风格离线详情、批量索引和矩阵。可与 BLASTN、GDV 组站。新任务由本人提交。
+disable-model-invocation: true
+description: 仅在用户明确调用 primer-blast 技能时使用。从只有基础信息的 Primer-BLAST 归档需求、已有任务编号或报告网页开始，整理资料清单，接收成对报告，制作官方风格离线详情、批量索引和矩阵。可与 BLASTN、GDV 组站。新任务由本人提交。
 license: MIT
 ---
 

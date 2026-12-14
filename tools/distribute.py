@@ -13,7 +13,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS_DIR = ROOT / 'skills'
 SITE_SKILLS = ('primer-blast', 'blastn', 'gdv')
-SKILLS = ('gel-annotation', *SITE_SKILLS, 'figure-production', 'format-tables', 'paper2ppt')
+SKILLS = ('gel-annotation', *SITE_SKILLS, 'figure-production', 'format-tables')
 
 
 def version_for(name):

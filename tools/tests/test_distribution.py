@@ -156,10 +156,10 @@ class Distribution(unittest.TestCase):
             self.assertEqual(record.read_bytes(), saved)
 
     def test_install_existing_directory_untouched(self):
-        dest = install(self.base, 'paper2ppt')
+        dest = install(self.base, 'format-tables')
         (dest / 'SKILL.md').write_bytes(b'my changes')
         with self.assertRaises(FileExistsError):
-            install(self.base, 'paper2ppt')
+            install(self.base, 'format-tables')
         self.assertEqual((dest / 'SKILL.md').read_bytes(), b'my changes')
 
     def test_only_installed_files(self):
@@ -181,9 +181,6 @@ class Distribution(unittest.TestCase):
                 elif name == 'gel-annotation':
                     run('examples/run_example.py', 'demo')
                     self.assertTrue((work / 'demo/comparison.png').read_bytes().startswith(b'\x89PNG'))
-                elif name == 'paper2ppt':
-                    result = run('scripts/preflight.py', skill / 'examples/paper.md', '--output', '.', '--json')
-                    self.assertTrue(json.loads(result)['source']['available'])
                 elif name == 'figure-production':
                     run('examples/make_figure.py', 'demo')
                     run('scripts/verify_figure.py', 'demo/example.pdf', '--size-mm', '50.8', '30.48')
@@ -194,13 +191,13 @@ class Distribution(unittest.TestCase):
 
     def test_upgrade_backup_and_version(self):
         with self.assertRaises(ValueError):
-            install(self.base, 'paper2ppt', expected='wrong-version')
-        dest = install(self.base, 'paper2ppt', expected=version_for('paper2ppt'))
+            install(self.base, 'format-tables', expected='wrong-version')
+        dest = install(self.base, 'format-tables', expected=version_for('format-tables'))
         (dest/'mine').write_bytes(b'preserve')
-        self.assertIn('mine', status(self.base,'paper2ppt')['differences'])
-        install(self.base, 'paper2ppt', upgrade=True)
-        self.assertEqual(status(self.base,'paper2ppt')['differences'], [])
-        backup = next((self.base/'.agents/own-skills-backups').glob('*/paper2ppt/mine'))
+        self.assertIn('mine', status(self.base,'format-tables')['differences'])
+        install(self.base, 'format-tables', upgrade=True)
+        self.assertEqual(status(self.base,'format-tables')['differences'], [])
+        backup = next((self.base/'.agents/own-skills-backups').glob('*/format-tables/mine'))
         self.assertEqual(backup.read_bytes(), b'preserve')
 
     def test_issued_artifacts(self):

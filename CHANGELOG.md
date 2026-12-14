@@ -1,5 +1,9 @@
 # 版本索引
 
+## 总包 v2.0.0 · 候选，尚未发布
+
+primer-blast、blastn、gdv 升至 2.0.0，改为手动调用。原先只描述任务的用户需显式选择技能。paper2ppt 转入试验区，本版不再随包提供。其余三个技能沿用 v1.0.1 总包中的版本，仍支持自动调用。现有项目不自动切换，早期本地开发版 2.0.2 见[迁移说明](docs/maintenance.md#三个资料技能)。
+
 ## 2026-12-13 · [总包 v1.0.1](https://github.com/peiqi335/own-skills/releases/tag/v1.0.1)
 
 同一份 ZIP 已通过 [Ubuntu、Windows 和 macOS 自动验收](https://github.com/peiqi335/own-skills/actions/runs/49064776851)。见[总包定档清单](releases/1.0.1.json)。
@@ -25,7 +29,7 @@
 | [format-tables](skills/format-tables/CHANGELOG.md) | [1.0.0](skills/format-tables/releases/1.0.0.json) |
 | [gdv](skills/gdv/CHANGELOG.md) | [1.0.0](skills/gdv/releases/1.0.0.json) |
 | [gel-annotation](skills/gel-annotation/CHANGELOG.md) | [1.0.0](skills/gel-annotation/releases/1.0.0.json) |
-| [paper2ppt](skills/paper2ppt/CHANGELOG.md) | [1.0.0](skills/paper2ppt/releases/1.0.0.json) |
+| [paper2ppt](experimental/paper2ppt/CHANGELOG.md) | [1.0.0](experimental/paper2ppt/releases/1.0.0.json) |
 | [primer-blast](skills/primer-blast/CHANGELOG.md) | [1.0.0](skills/primer-blast/releases/1.0.0.json) |
 
 ## 定档前开发记录 · 制图、附表与文献汇报

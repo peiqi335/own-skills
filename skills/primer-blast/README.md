@@ -1,8 +1,8 @@
 # primer-blast · 成对报告归档和离线矩阵
 
-> “我手里只有几对引物的基础信息，还没有结果。帮我列出需要取得的资料，最后做成能逐格查看的离线矩阵。”
+> `$primer-blast` “我手里只有几对引物的基础信息，还没有结果。帮我列出需要取得的资料，最后做成能逐格查看的离线矩阵。”
 
-将包中的 `primer-blast` 放入项目的 `.agents/skills/`，新开会话就可以这样说。无需先下载报告、建目录或写配置。
+将包中的 `primer-blast` 放入项目的 `.agents/skills/`，新开会话后手动调用。上例使用 Codex 语法，OpenCode V2 用 `@primer-blast`，Antigravity 用 `/primer-blast`。OpenCode V1 可在对话中明确要求使用 `primer-blast` 技能。部分客户端无法强制关闭自动调用。无需先下载报告、建目录或写配置。
 
 ## 从提出需求到打开结果
 
