@@ -2,6 +2,11 @@
 
 六个技能共用开发仓库，各自安装、定档和升级。开发时修改 `skills/<名称>/` 下的通用内容。只适用于一个课题的规则、专用程序和原始资料留在该课题中。已经安装的目录不会自动跟随本仓库变化。
 
+## 本地发行目录
+
+- 正式总包存入 `dist/bundles/<总版本>/`，独立技能包存入 `dist/releases/<名称>/<版本>/`。每版保留原包和 `SHA256SUMS`。
+- 试构建、试装和下载复核使用 `dist/tmp/` 下的新目录。示例路径已占用时另选空闲路径。核验后只清理本次临时产物，有保留价值的非正式版本移入 `dist/archive/<说明>/`。
+
 ## 统一发行
 
 根目录 `VERSION` 记录总包版本。各技能保留独立版本和定档记录。发布时使用 `v<总包版本>` 标签，保留原有单技能标签。一次发行按影响最大的变化递增一次总包版本。
@@ -18,14 +23,14 @@
 在已安装开发依赖的环境执行以下命令。构建使用新目录，核验会按当前源码重建并比较 ZIP 和 SHA256SUMS。
 
 ```bash
-python -B tools/bundle.py build --output dist/bundle
-python -B tools/bundle.py verify dist/bundle
-python -X utf8 -B tools/check_bundle.py dist/bundle
+python -B tools/bundle.py build --output dist/tmp/build
+python -B tools/bundle.py verify dist/tmp/build
+python -X utf8 -B tools/check_bundle.py dist/tmp/build
 ```
 
 [CI](../.github/workflows/public.yml) 在 Linux 构建一次，三端下载同一 ZIP，分别执行公共回归、独立包检查和总包试装。本地试装默认使用已有依赖。CI 增加 `--with-deps`，为附表技能单独创建环境并安装依赖，同时验证系统启动脚本、带空格的中文路径、按需安装、逐文件摘要、自检和演示。发行前另验双击启动、在干净环境自动准备依赖及[客户端行为](client-checks.md)。记录系统、Python 版本、ZIP 摘要、失败或未测项目。
 
-所有技能已定档且三端验收通过后，针对验收原件执行 `python -B tools/bundle.py freeze dist/bundle`。该命令仅创建 `releases/<总版本>.json`，拒绝覆盖和同号改包。保留 ZIP、SHA256SUMS 和清单的独立备份。发布时上传验收过的 ZIP 和 SHA256SUMS，构建和定档均不会自动创建 Git 标签或 GitHub Release。
+所有技能已定档且三端验收通过后，针对验收原件执行 `python -B tools/bundle.py freeze dist/tmp/build`。该命令仅创建 `releases/<总版本>.json`，拒绝覆盖和同号改包。定档后将验收目录原样移至 `dist/bundles/<总版本>/`，核对 ZIP 摘要与定档记录一致。目标已存在时逐文件比对，不覆盖。保留 ZIP、SHA256SUMS 和清单的独立备份。发布时上传验收过的 ZIP 和 SHA256SUMS，构建和定档均不会自动创建 Git 标签或 GitHub Release。
 
 ## 选择版本
 
@@ -45,8 +50,8 @@ python -B tools/distribute.py status figure-production --project "/path/to/proje
 
 ```bash
 python -X utf8 -B -m unittest discover -s skills/figure-production/tests -v
-python -B tools/distribute.py package --skill figure-production --output dist/check/figure-production
-python -X utf8 -B tools/smoke_release.py dist/check/figure-production
+python -B tools/distribute.py package --skill figure-production --output dist/tmp/check/figure-production
+python -X utf8 -B tools/smoke_release.py dist/tmp/check/figure-production
 ```
 
 涉及发行器或共享组件时，在仓库根执行 `python -X utf8 -B -m unittest discover -s . -v`。各套件使用独立解释器。重任务串行，Office 使用独立临时配置，每次处理一件。检查代表性输出，程序检查、目视验收、客户端触发分别记录。参见[客户端场景](client-checks.md)和[验收记录](validation.md)。
